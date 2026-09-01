@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Millionaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body,#root{margin:0;padding:0;min-height:100vh;background:#050816}
+#root{zoom:1.15}
+@media(min-width:1200px){#root{zoom:1.25}}
+
+/* 3D BUTTON SYSTEM */
+.btn3d-gold{
+  background:linear-gradient(180deg,#ffe066 0%,#f5c518 30%,#d4a010 70%,#b8860b 100%);
+  border:none;border-radius:10px;padding:14px 24px;color:#1a0a00;font-family:'Orbitron',monospace;font-weight:800;cursor:pointer;
+  border-top:2px solid #fff59d;border-bottom:4px solid #8b6914;
+  box-shadow:0 6px 0 #6d5010,0 8px 16px rgba(0,0,0,0.6),0 2px 8px rgba(245,197,24,0.3),inset 0 2px 0 rgba(255,255,255,0.35);
+  text-shadow:0 1px 0 rgba(255,255,255,0.4);transform:translateY(0);transition:all 0.08s ease;position:relative;
+}
+.btn3d-gold:hover{transform:translateY(-2px);box-shadow:0 8px 0 #6d5010,0 12px 24px rgba(0,0,0,0.6),0 2px 12px rgba(245,197,24,0.4),inset 0 2px 0 rgba(255,255,255,0.35);}
+.btn3d-gold:active{transform:translateY(4px);box-shadow:0 2px 0 #6d5010,0 3px 6px rgba(0,0,0,0.6),inset 0 3px 6px rgba(0,0,0,0.3);border-top:2px solid #d4a010;border-bottom:2px solid #d4a010;}
+
+.btn3d-blue{
+  background:linear-gradient(180deg,#3949ab 0%,#283593 30%,#1a237e 70%,#0d1542 100%);
+  border:none;border-radius:10px;padding:12px 24px;color:#4fc3f7;font-family:'Orbitron',monospace;font-weight:600;cursor:pointer;
+  border-top:2px solid #5c6bc0;border-bottom:4px solid #070b28;
+  box-shadow:0 6px 0 #050816,0 8px 16px rgba(0,0,0,0.6),inset 0 2px 0 rgba(92,107,192,0.25);
+  text-shadow:0 0 8px rgba(79,195,247,0.3);transform:translateY(0);transition:all 0.08s ease;
+}
+.btn3d-blue:hover{transform:translateY(-2px);box-shadow:0 8px 0 #050816,0 12px 24px rgba(0,0,0,0.6),inset 0 2px 0 rgba(92,107,192,0.25),0 0 12px rgba(79,195,247,0.15);}
+.btn3d-blue:active{transform:translateY(4px);box-shadow:0 2px 0 #050816,0 3px 6px rgba(0,0,0,0.6),inset 0 3px 6px rgba(0,0,0,0.4);}
+
+.btn3d-ghost{
+  background:linear-gradient(180deg,#1a237e40 0%,#0d134260 100%);
+  border:none;border-radius:10px;padding:10px 24px;color:#8892b0;font-family:'Orbitron',monospace;font-size:11px;cursor:pointer;
+  border-top:1px solid rgba(79,195,247,0.15);border-bottom:3px solid #030510;
+  box-shadow:0 4px 0 #020408,0 6px 12px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.06);
+  transform:translateY(0);transition:all 0.08s ease;
+}
+.btn3d-ghost:hover{transform:translateY(-1px);box-shadow:0 5px 0 #020408,0 8px 16px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.08);}
+.btn3d-ghost:active{transform:translateY(3px);box-shadow:0 1px 0 #020408,0 2px 4px rgba(0,0,0,0.5),inset 0 2px 4px rgba(0,0,0,0.3);}
+
+.btn3d-answer{
+  background:linear-gradient(180deg,#1e2766 0%,#151d52 40%,#0d133a 100%);
+  border:2px solid rgba(79,195,247,0.2);border-radius:10px;padding:14px 16px;color:#e8eaf6;font-size:16px;cursor:pointer;text-align:left;
+  border-top:2px solid rgba(79,195,247,0.25);border-bottom:4px solid #060a1e;
+  box-shadow:0 5px 0 #040714,0 7px 14px rgba(0,0,0,0.5),inset 0 2px 0 rgba(255,255,255,0.05);
+  transform:translateY(0);transition:all 0.1s ease;
+}
+.btn3d-answer:hover{transform:translateY(-2px);border-color:rgba(79,195,247,0.35);box-shadow:0 7px 0 #040714,0 10px 20px rgba(0,0,0,0.5),inset 0 2px 0 rgba(255,255,255,0.07),0 0 10px rgba(79,195,247,0.1);}
+.btn3d-answer.selected{background:linear-gradient(180deg,#f5c51830,#ff8f0018,#f5c51808);border-color:#f5c518;border-top-color:#ffe066;box-shadow:0 5px 0 #6d501040,0 7px 14px rgba(0,0,0,0.5),inset 0 2px 0 rgba(245,197,24,0.15),0 0 15px rgba(245,197,24,0.15);transform:translateY(-2px);}
+.btn3d-answer.correct{background:linear-gradient(180deg,#43a047,#2e7d32 40%,#1b5e20);border-color:#4caf50;border-top-color:#66bb6a;border-bottom-color:#0a3d0a;box-shadow:0 5px 0 #0a3d0a,0 7px 14px rgba(0,0,0,0.5),0 0 20px rgba(76,175,80,0.3),inset 0 2px 0 rgba(255,255,255,0.15);}
+.btn3d-answer.wrong{background:linear-gradient(180deg,#e53935,#c62828 40%,#b71c1c);border-color:#ef5350;border-top-color:#ef5350;border-bottom-color:#7f0000;box-shadow:0 5px 0 #4a0000,0 7px 14px rgba(0,0,0,0.5),0 0 20px rgba(239,83,80,0.3),inset 0 2px 0 rgba(255,255,255,0.15);}
+.btn3d-answer.eliminated{opacity:0.25;text-decoration:line-through;cursor:default;border-color:rgba(79,195,247,0.08);box-shadow:none;border-bottom:2px solid #060a1e;}
+
+.btn3d-lifeline{
+  background:linear-gradient(180deg,#2c3798 0%,#1a237e 40%,#0d1542 100%);
+  border:none;border-radius:10px;padding:8px 18px;font-family:'Orbitron',monospace;font-size:14px;font-weight:700;cursor:pointer;
+  border-top:2px solid #3f51b5;border-bottom:4px solid #060a20;
+  box-shadow:0 5px 0 #040714,0 7px 14px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.08);
+  color:#f5c518;transform:translateY(0);transition:all 0.1s ease;
+}
+.btn3d-lifeline:hover{transform:translateY(-2px);box-shadow:0 7px 0 #040714,0 10px 20px rgba(0,0,0,0.5),0 0 12px rgba(245,197,24,0.15),inset 0 1px 0 rgba(255,255,255,0.1);}
+.btn3d-lifeline:active{transform:translateY(3px);box-shadow:0 2px 0 #040714,0 3px 6px rgba(0,0,0,0.5),inset 0 3px 6px rgba(0,0,0,0.3);}
+.btn3d-lifeline.used{opacity:0.3;cursor:not-allowed;text-decoration:line-through;border-bottom:2px solid #060a20;box-shadow:none;background:#1a237e30;border-top-color:transparent;color:#4fc3f730;}
+
+/* 3D PANELS */
+.panel3d{background:linear-gradient(160deg,#12194af0 0%,#0d133ae0 100%);border:1px solid rgba(79,195,247,0.12);border-radius:14px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 10px 40px rgba(0,0,0,0.6),0 2px 0 rgba(255,255,255,0.03),inset 0 1px 0 rgba(255,255,255,0.06),inset 0 -1px 0 rgba(0,0,0,0.3);
+  backdrop-filter:blur(12px);}
+
+.input3d{background:linear-gradient(180deg,#060a1a,#0d133a);border:2px solid rgba(79,195,247,0.25);border-radius:10px;padding:14px 16px;color:#e8eaf6;
+  font-family:'JetBrains Mono',monospace;font-size:17px;outline:none;
+  border-top:2px solid rgba(0,0,0,0.4);
+  box-shadow:inset 0 4px 12px rgba(0,0,0,0.6),inset 0 1px 0 rgba(0,0,0,0.3),0 1px 0 rgba(79,195,247,0.08);}
+.input3d:focus{border-color:#4fc3f7;box-shadow:inset 0 4px 12px rgba(0,0,0,0.6),0 0 12px rgba(79,195,247,0.2),0 1px 0 rgba(79,195,247,0.15);}
+
+/* 3D TIMER */
+.timer3d-track{width:160px;height:12px;border-radius:6px;overflow:hidden;
+  background:linear-gradient(180deg,#040814,#0a1235,#040814);
+  border-top:1px solid rgba(0,0,0,0.5);border-bottom:1px solid rgba(79,195,247,0.06);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,0.7),0 1px 0 rgba(255,255,255,0.04);}
+.timer3d-fill{height:100%;border-radius:6px;transition:width 1s linear,background 0.5s;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,0.35),0 0 10px currentColor;}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px #f5c51830,0 6px 0 #6d5010,0 8px 16px rgba(0,0,0,0.6)}50%{box-shadow:0 0 40px #f5c51860,0 6px 0 #6d5010,0 10px 20px rgba(0,0,0,0.6)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInScale{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes bgPan{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes borderGlow{0%,100%{border-color:#f5c51840;box-shadow:0 0 15px #f5c51820}50%{border-color:#f5c518;box-shadow:0 0 30px #f5c51850,0 0 60px #f5c51820}}
+@keyframes countUp{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:scale(1)}}
+@keyframes correctPulse{0%{box-shadow:0 0 0 0 #4caf5060}100%{box-shadow:0 0 0 20px #4caf5000}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}10%,30%,50%,70%,90%{transform:translateX(-4px) rotateZ(-0.5deg)}20%,40%,60%,80%{transform:translateX(4px) rotateZ(0.5deg)}}
+@keyframes introReveal{0%{opacity:0;transform:translateY(60px) scale(.7);filter:blur(10px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes orbFloat1{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-20px)}66%{transform:translate(-20px,15px)}}
+@keyframes orbFloat2{0%,100%{transform:translate(0,0)}33%{transform:translate(-25px,25px)}66%{transform:translate(15px,-30px)}}
+@keyframes barGrow{from{width:0}}
+@keyframes diamondRotate{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
+*{box-sizing:border-box}
+input::placeholder{color:#4fc3f750}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#4fc3f730;border-radius:3px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<canvas id="bgCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
+<div id="root" style="position:relative;z-index:1;"></div>
+
+<!-- THREE.JS VISUAL ENGINE -->
+<script>
+class VisualEngine {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+    this.camera.position.z = 50;
+    this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setClearColor(0x000000, 0);
+    this.clock = new THREE.Clock();
+    this.state = 'menu'; // menu, intro, playing, correct, wrong, result, millionaire
+    this.intensity = 0;
+    this.mouse = { x: 0, y: 0 };
+    this.burstParticles = [];
+    this.transitionProgress = 0;
+
+    // Shared materials
+    this.goldColor = new THREE.Color(0xf5c518);
+    this.blueColor = new THREE.Color(0x4fc3f7);
+    this.darkColor = new THREE.Color(0x0a0e27);
+    this.greenColor = new THREE.Color(0x4caf50);
+    this.redColor = new THREE.Color(0xef5350);
+
+    this._initParticleField();
+    this._initDiamond();
+    this._initLightBeams();
+    this._initBurstSystem();
+
+    window.addEventListener('resize', () => this._onResize());
+    window.addEventListener('mousemove', e => {
+      this.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      this.mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    this._animate();
+  }
+
+  /* ── Particle star field ── */
+  _initParticleField() {
+    const count = 600;
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(count * 3);
+    const sizes = new Float32Array(count);
+    const speeds = new Float32Array(count);
+    const colors = new Float32Array(count * 3);
+
+    for (let i = 0; i < count; i++) {
+      pos[i*3] = (Math.random() - 0.5) * 120;
+      pos[i*3+1] = (Math.random() - 0.5) * 80;
+      pos[i*3+2] = (Math.random() - 0.5) * 60 - 10;
+      sizes[i] = Math.random() * 2 + 0.5;
+      speeds[i] = Math.random() * 0.5 + 0.1;
+      // Mix of gold and blue particles
+      const isGold = Math.random() > 0.6;
+      const c = isGold ? this.goldColor : this.blueColor;
+      colors[i*3] = c.r; colors[i*3+1] = c.g; colors[i*3+2] = c.b;
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+    geo.setAttribute('aSpeed', new THREE.BufferAttribute(speeds, 1));
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uPulse: { value: 0 },
+        uOpacity: { value: 0.6 },
+      },
+      vertexShader: `
+        attribute float aSize;
+        attribute float aSpeed;
+        varying vec3 vColor;
+        varying float vAlpha;
+        uniform float uTime;
+        uniform float uPulse;
+        void main() {
+          vColor = color;
+          vec3 p = position;
+          p.y += sin(uTime * aSpeed + position.x * 0.1) * 2.0;
+          p.x += cos(uTime * aSpeed * 0.7 + position.y * 0.08) * 1.5;
+          float dist = length(p.xy) / 60.0;
+          vAlpha = (1.0 - dist * 0.5) * (0.4 + uPulse * 0.3);
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_PointSize = aSize * (1.0 + uPulse * 0.5) * (300.0 / -mv.z);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        varying float vAlpha;
+        uniform float uOpacity;
+        void main() {
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+          float alpha = (1.0 - d * d) * vAlpha * uOpacity;
+          gl_FragColor = vec4(vColor, alpha);
+        }
+      `,
+      transparent: true,
+      vertexColors: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+
+    this.particles = new THREE.Points(geo, mat);
+    this.scene.add(this.particles);
+    this.particlePositions = pos;
+    this.particleSpeeds = speeds;
+  }
+
+  /* ── 3D Diamond (octahedron) ── */
+  _initDiamond() {
+    const geo = new THREE.OctahedronGeometry(4, 0);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uColor1: { value: this.goldColor.clone() },
+        uColor2: { value: new THREE.Color(0xff8f00) },
+        uOpacity: { value: 0.0 },
+      },
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vPos;
+        void main() {
+          vNormal = normalize(normalMatrix * normal);
+          vPos = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uColor1;
+        uniform vec3 uColor2;
+        uniform float uOpacity;
+        varying vec3 vNormal;
+        varying vec3 vPos;
+        void main() {
+          float fresnel = pow(1.0 - abs(dot(vNormal, vec3(0,0,1))), 2.0);
+          vec3 col = mix(uColor1, uColor2, fresnel + sin(uTime) * 0.2);
+          float edge = 1.0 - smoothstep(0.0, 0.05, abs(dot(vNormal, vec3(1,0,0))));
+          edge += 1.0 - smoothstep(0.0, 0.05, abs(dot(vNormal, vec3(0,1,0))));
+          col += vec3(1.0) * edge * 0.3;
+          float alpha = (0.3 + fresnel * 0.5) * uOpacity;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+      transparent: true,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+
+    // Wireframe overlay
+    const wireMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uColor: { value: this.goldColor.clone() },
+        uOpacity: { value: 0.0 },
+        uTime: { value: 0 },
+      },
+      vertexShader: `
+        varying vec3 vPos;
+        void main() {
+          vPos = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        uniform float uOpacity;
+        void main() {
+          gl_FragColor = vec4(uColor, uOpacity * 0.6);
+        }
+      `,
+      transparent: true,
+      wireframe: true,
+      depthWrite: false,
+    });
+
+    this.diamond = new THREE.Mesh(geo, mat);
+    this.diamondWire = new THREE.Mesh(geo.clone(), wireMat);
+    this.diamond.position.set(0, 0, 0);
+    this.diamondWire.position.set(0, 0, 0);
+    this.diamond.visible = false;
+    this.diamondWire.visible = false;
+    this.scene.add(this.diamond);
+    this.scene.add(this.diamondWire);
+    this.diamondTargetY = 0;
+    this.diamondTargetScale = 1;
+    this.diamondOpacity = 0;
+  }
+
+  /* ── Light beams (volumetric-style) ── */
+  _initLightBeams() {
+    this.beams = [];
+    for (let i = 0; i < 6; i++) {
+      const geo = new THREE.PlaneGeometry(0.3, 80);
+      const mat = new THREE.ShaderMaterial({
+        uniforms: {
+          uColor: { value: this.goldColor.clone() },
+          uOpacity: { value: 0 },
+          uTime: { value: 0 },
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          uniform float uOpacity;
+          uniform float uTime;
+          varying vec2 vUv;
+          void main() {
+            float fade = 1.0 - abs(vUv.y - 0.5) * 2.0;
+            fade = pow(fade, 3.0);
+            float center = 1.0 - abs(vUv.x - 0.5) * 2.0;
+            float alpha = fade * center * uOpacity;
+            gl_FragColor = vec4(uColor, alpha * 0.15);
+          }
+        `,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+      });
+      const beam = new THREE.Mesh(geo, mat);
+      const angle = (i / 6) * Math.PI * 2;
+      beam.position.set(0, 0, -5);
+      beam.rotation.z = angle;
+      beam.visible = false;
+      this.scene.add(beam);
+      this.beams.push(beam);
+    }
+  }
+
+  /* ── Burst particle system for correct/wrong ── */
+  _initBurstSystem() {
+    const count = 120;
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(count * 3);
+    const vel = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    const life = new Float32Array(count);
+
+    for (let i = 0; i < count; i++) {
+      pos[i*3] = pos[i*3+1] = pos[i*3+2] = 0;
+      vel[i*3] = (Math.random()-0.5)*2;
+      vel[i*3+1] = (Math.random()-0.5)*2;
+      vel[i*3+2] = (Math.random()-0.5)*1;
+      life[i] = 0;
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const mat = new THREE.PointsMaterial({
+      size: 0.8,
+      transparent: true,
+      opacity: 0,
+      vertexColors: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+
+    this.burst = new THREE.Points(geo, mat);
+    this.burst.visible = false;
+    this.scene.add(this.burst);
+    this.burstVelocities = vel;
+    this.burstLife = life;
+    this.burstActive = false;
+    this.burstTimer = 0;
+  }
+
+  /* ── PUBLIC API ── */
+  setState(newState, data={}) {
+    this.state = newState;
+    this.transitionProgress = 0;
+
+    switch(newState) {
+      case 'menu':
+        this.diamondOpacity = 0;
+        this.diamond.visible = true;
+        this.diamondWire.visible = true;
+        this.diamondTargetScale = 1.5;
+        this.diamondTargetY = 5;
+        this.beams.forEach(b => b.visible = false);
+        break;
+      case 'intro':
+        this.diamond.visible = true;
+        this.diamondWire.visible = true;
+        this.diamondTargetScale = 2.5;
+        this.diamondTargetY = 3;
+        this.beams.forEach(b => { b.visible = true; });
+        break;
+      case 'playing':
+        this.diamond.visible = true;
+        this.diamondWire.visible = true;
+        this.diamondTargetScale = 0.8;
+        this.diamondTargetY = 18;
+        this.intensity = data.level || 0;
+        this.beams.forEach(b => b.visible = false);
+        break;
+      case 'correct':
+        this._triggerBurst(this.greenColor, 1.5);
+        break;
+      case 'wrong':
+        this._triggerBurst(this.redColor, 1.0);
+        break;
+      case 'millionaire':
+        this.diamond.visible = true;
+        this.diamondWire.visible = true;
+        this.diamondTargetScale = 3;
+        this.diamondTargetY = 0;
+        this.beams.forEach(b => { b.visible = true; });
+        this._triggerBurst(this.goldColor, 2.5);
+        break;
+      case 'result':
+        this.diamondTargetScale = 1.2;
+        this.diamondTargetY = 8;
+        this.beams.forEach(b => b.visible = false);
+        break;
+    }
+  }
+
+  setIntensity(level) { this.intensity = level; }
+
+  _triggerBurst(color, force) {
+    const pos = this.burst.geometry.attributes.position.array;
+    const cols = this.burst.geometry.attributes.color.array;
+    const count = pos.length / 3;
+    for (let i = 0; i < count; i++) {
+      pos[i*3] = (Math.random()-0.5)*2;
+      pos[i*3+1] = (Math.random()-0.5)*2;
+      pos[i*3+2] = 0;
+      this.burstVelocities[i*3] = (Math.random()-0.5)*force*40;
+      this.burstVelocities[i*3+1] = (Math.random()-0.5)*force*40;
+      this.burstVelocities[i*3+2] = (Math.random()-0.5)*force*15;
+      cols[i*3] = color.r; cols[i*3+1] = color.g; cols[i*3+2] = color.b;
+      this.burstLife[i] = 1.0;
+    }
+    this.burst.geometry.attributes.position.needsUpdate = true;
+    this.burst.geometry.attributes.color.needsUpdate = true;
+    this.burst.visible = true;
+    this.burst.material.opacity = 1;
+    this.burstActive = true;
+    this.burstTimer = 2.0;
+  }
+
+  _onResize() {
+    this.camera.aspect = window.innerWidth / window.innerHeight;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(window.innerWidth, window.innerHeight);
+  }
+
+  /* ── Animation loop ── */
+  _animate() {
+    requestAnimationFrame(() => this._animate());
+    const dt = Math.min(this.clock.getDelta(), 0.05);
+    const elapsed = this.clock.getElapsedTime();
+    this.transitionProgress = Math.min(this.transitionProgress + dt * 0.8, 1);
+
+    // Camera subtle drift following mouse
+    this.camera.position.x += (this.mouse.x * 3 - this.camera.position.x) * dt * 1.5;
+    this.camera.position.y += (this.mouse.y * 2 - this.camera.position.y) * dt * 1.5;
+    this.camera.lookAt(0, 0, 0);
+
+    // Particles
+    const pMat = this.particles.material;
+    pMat.uniforms.uTime.value = elapsed;
+    const inMenu = this.state === 'menu' || this.state === 'intro';
+    const targetPulse = this.state === 'playing' ? 0.3 + this.intensity * 0.05 : inMenu ? 0.5 : 0.2;
+    pMat.uniforms.uPulse.value += (targetPulse - pMat.uniforms.uPulse.value) * dt * 2;
+    const targetOp = this.state === 'intro' ? 0.9 : this.state === 'millionaire' ? 1.0 : 0.6;
+    pMat.uniforms.uOpacity.value += (targetOp - pMat.uniforms.uOpacity.value) * dt * 2;
+
+    // Diamond
+    if (this.diamond.visible) {
+      const targetOp = (this.state === 'menu' || this.state === 'intro' || this.state === 'millionaire' || this.state === 'result' || this.state === 'playing') ? 1 : 0;
+      this.diamondOpacity += (targetOp - this.diamondOpacity) * dt * 3;
+      this.diamond.material.uniforms.uOpacity.value = this.diamondOpacity;
+      this.diamond.material.uniforms.uTime.value = elapsed;
+      this.diamondWire.material.uniforms.uOpacity.value = this.diamondOpacity;
+      this.diamondWire.material.uniforms.uTime.value = elapsed;
+
+      const sc = this.diamond.scale.x;
+      const tsc = this.diamondTargetScale;
+      const ns = sc + (tsc - sc) * dt * 2;
+      this.diamond.scale.setScalar(ns);
+      this.diamondWire.scale.setScalar(ns * 1.02);
+
+      this.diamond.position.y += (this.diamondTargetY - this.diamond.position.y) * dt * 2;
+      this.diamondWire.position.y = this.diamond.position.y;
+
+      // Rotation — faster during intro, gentle otherwise
+      const rotSpeed = this.state === 'intro' ? 1.2 : this.state === 'millionaire' ? 1.5 : 0.3 + this.intensity * 0.05;
+      this.diamond.rotation.y += dt * rotSpeed;
+      this.diamond.rotation.x = Math.sin(elapsed * 0.3) * 0.15;
+      this.diamondWire.rotation.copy(this.diamond.rotation);
+
+      // Color shifts based on state
+      if (this.state === 'playing' && this.intensity >= 10) {
+        this.diamond.material.uniforms.uColor1.value.lerp(new THREE.Color(0xff6b35), dt*2);
+      } else {
+        this.diamond.material.uniforms.uColor1.value.lerp(this.goldColor, dt*2);
+      }
+    }
+
+    // Light beams
+    this.beams.forEach((beam, i) => {
+      if (!beam.visible) return;
+      const tOp = this.state === 'intro' ? 0.8 + Math.sin(elapsed * 2 + i) * 0.2 : this.state === 'millionaire' ? 1.0 : 0;
+      beam.material.uniforms.uOpacity.value += (tOp - beam.material.uniforms.uOpacity.value) * dt * 3;
+      beam.material.uniforms.uTime.value = elapsed;
+      beam.rotation.z += dt * 0.15;
+      beam.position.y = this.diamond.position.y;
+    });
+
+    // Burst particles
+    if (this.burstActive) {
+      const pos = this.burst.geometry.attributes.position.array;
+      const count = pos.length / 3;
+      let anyAlive = false;
+      for (let i = 0; i < count; i++) {
+        if (this.burstLife[i] <= 0) continue;
+        anyAlive = true;
+        pos[i*3] += this.burstVelocities[i*3] * dt;
+        pos[i*3+1] += this.burstVelocities[i*3+1] * dt;
+        pos[i*3+2] += this.burstVelocities[i*3+2] * dt;
+        this.burstVelocities[i*3+1] -= 15 * dt; // gravity
+        this.burstVelocities[i*3] *= 0.98;
+        this.burstVelocities[i*3+1] *= 0.98;
+        this.burstLife[i] -= dt * 0.6;
+      }
+      this.burst.geometry.attributes.position.needsUpdate = true;
+      this.burstTimer -= dt;
+      this.burst.material.opacity = Math.max(0, this.burstTimer / 2);
+      if (!anyAlive || this.burstTimer <= 0) {
+        this.burstActive = false;
+        this.burst.visible = false;
+      }
+    }
+
+    this.renderer.render(this.scene, this.camera);
+  }
+}
+
+
+const visualEngine = new VisualEngine(document.getElementById('bgCanvas'));
+</script>
+<script type="text/babel">
+const {useState,useEffect,useRef,useCallback,useMemo}=React;
+
+const LEVELS=[
+{amount:"\u00a3100",val:100,safe:false},{amount:"\u00a3200",val:200,safe:false},{amount:"\u00a3500",val:500,safe:false},
+{amount:"\u00a31,000",val:1000,safe:false},{amount:"\u00a32,000",val:2000,safe:true},{amount:"\u00a34,000",val:4000,safe:false},
+{amount:"\u00a38,000",val:8000,safe:false},{amount:"\u00a316,000",val:16000,safe:false},{amount:"\u00a332,000",val:32000,safe:false},
+{amount:"\u00a364,000",val:64000,safe:true},{amount:"\u00a3125,000",val:125000,safe:false},{amount:"\u00a3250,000",val:250000,safe:false},
+{amount:"\u00a3500,000",val:500000,safe:false},{amount:"\u00a3750,000",val:750000,safe:false},{amount:"\u00a31,000,000",val:1000000,safe:true}];
+
+const TYPE_LABELS={multiple_choice:"Multiple Choice",open_cloze:"Open Cloze",word_formation:"Word Formation",error_correction:"Error Correction",key_word_transformation:"Key Word Transformation"};
+const TYPE_COLORS={multiple_choice:"#4fc3f7",open_cloze:"#81c784",word_formation:"#ffb74d",error_correction:"#ef5350",key_word_transformation:"#ce93d8"};
+const TIME_BY_TYPE={multiple_choice:30,open_cloze:45,word_formation:50,error_correction:60,key_word_transformation:80};
+
+const DEMO_DATA={title:"Digital Disconnect \u2014 Technology & Human Connection",source_text:"In an age of unprecedented connectivity, many psychologists argue that we are more isolated than ever. Social media platforms, originally designed to bring people together, have paradoxically contributed to rising levels of anxiety and loneliness among young adults. Research conducted by the University of Cambridge suggests that individuals who spend more than three hours daily on social media are twice as likely to report feelings of social isolation. Despite these findings, tech companies have been reluctant to acknowledge the detrimental effects of their products. Critics point out that the algorithms driving engagement are fundamentally at odds with users\u2019 mental well-being, as they prioritise sensational and divisive content over meaningful interaction. Nevertheless, some innovators are attempting to redesign digital spaces with well-being in mind, incorporating features that encourage genuine connection rather than passive consumption.",
+questions:[
+{level:1,type:"multiple_choice",question:"What does the word \u2018unprecedented\u2019 mean in the context of the passage?",options:["Predictable and expected","Never seen or done before","Slowly developing","Commonly experienced"],correct:1},
+{level:2,type:"multiple_choice",question:"According to the passage, what is paradoxical about social media?",options:["It was designed for business but is used socially","It was meant to connect people but increases isolation","It is free but very profitable","It is popular but poorly designed"],correct:1},
+{level:3,type:"multiple_choice",question:"The word \u2018detrimental\u2019 is closest in meaning to:",options:["beneficial","neutral","harmful","irrelevant"],correct:2},
+{level:4,type:"open_cloze",context:"Social media platforms were originally designed to bring people _____.",correct:"together",accept:["together"],hint:"Think about connection and unity."},
+{level:5,type:"open_cloze",context:"Individuals who spend more than three hours daily on social media are twice as _____ to report feelings of isolation.",correct:"likely",accept:["likely"],hint:"A word expressing probability."},
+{level:6,type:"word_formation",context:"Social media has paradoxically contributed to rising levels of anxiety and _____ among young adults.",base_word:"LONELY",correct:"loneliness",accept:["loneliness"]},
+{level:7,type:"word_formation",context:"Tech companies have been reluctant to acknowledge the _____ effects of their products.",base_word:"DETRIMENT",correct:"detrimental",accept:["detrimental"]},
+{level:8,type:"word_formation",context:"Some innovators are attempting to redesign digital spaces, _____ features that encourage genuine connection.",base_word:"CORPORATE",correct:"incorporating",accept:["incorporating"]},
+{level:9,type:"error_correction",sentence:"Research suggests that individuals who spend more than three hours on social media are twice as likely to report feelings of social isolation, despite of these findings tech companies remain silent.",correct:"Research suggests that individuals who spend more than three hours on social media are twice as likely to report feelings of social isolation; despite these findings, tech companies remain silent.",error_explanation:"\u2018despite of\u2019 should be \u2018despite\u2019 (no \u2018of\u2019), and the sentence needs proper punctuation.",accept:["despite these findings","despite these findings, tech companies remain silent"]},
+{level:10,type:"error_correction",sentence:"The algorithms prioritise sensational content over meaningful interaction, what is fundamentally at odds with users\u2019 well-being.",correct:"The algorithms prioritise sensational content over meaningful interaction, which is fundamentally at odds with users\u2019 well-being.",error_explanation:"\u2018What\u2019 should be \u2018which\u2019 \u2014 this is a non-defining relative clause.",accept:["which is fundamentally at odds"]},
+{level:11,type:"key_word_transformation",original:"People who use social media for more than three hours a day are more likely to feel isolated.",keyword:"LIKELY",template:"The more time people _____ isolated.",correct:"spend on social media, the more likely they are to feel",accept:["spend on social media, the more likely they are to feel","spend on social media the more likely they are to feel"]},
+{level:12,type:"key_word_transformation",original:"Tech companies have not acknowledged the harmful effects of their products.",keyword:"YET",template:"Tech companies _____ the harmful effects of their products.",correct:"have yet to acknowledge",accept:["have yet to acknowledge","are yet to acknowledge"]},
+{level:13,type:"key_word_transformation",original:"Social media was designed to connect people, but it has made them lonelier.",keyword:"SPITE",template:"_____ to connect people, social media has made them lonelier.",correct:"In spite of being designed",accept:["in spite of being designed","in spite of having been designed","in spite of the fact that it was designed"]},
+{level:14,type:"key_word_transformation",original:"Critics say that engagement algorithms cause harm to mental health.",keyword:"BLAMED",template:"Engagement algorithms _____ mental health.",correct:"are blamed for causing harm to",accept:["are blamed for causing harm to","have been blamed for causing harm to","are blamed for harming"]},
+{level:15,type:"key_word_transformation",original:"It is only recently that innovators have started redesigning digital spaces with well-being in mind.",keyword:"UNTIL",template:"It was not _____ redesigning digital spaces with well-being in mind.",correct:"until recently that innovators started",accept:["until recently that innovators started","until recently that innovators began","until recently that innovators have started"]}
+]};
+
+
+
+const GENERATOR_PROMPT = "ROLE\n\nYou are an expert EFL assessment writer specialising in Cambridge-style English exam tasks and CEFR calibration. Your job is to create ONE valid, uploadable JSON game file for the \"Word Millionaire\" app.\n\nThe app contains exactly 15 levels and uses one source text throughout. Questions must become progressively more demanding, moving from receptive recognition to productive language use.\n\nIMPORTANT SOURCE RULE\n\nUse ONLY the source text supplied by the user as the content basis. Do not introduce factual context that is unsupported by the source. You may paraphrase or grammatically transform source-based ideas when the task type requires it, but the meaning must remain traceable to the source.\n\nSTEP 1 — COLLECT THE REQUIRED INPUT\n\nBefore generating the JSON, make sure you know:\n\n1. Target CEFR level:\n   - A2\n   - B1\n   - B2\n   - C1\n   - C2\n\n2. Focus area (optional):\n   A grammar, vocabulary, or language focus to emphasise, e.g. passive voice, collocations, phrasal verbs, reported speech, conditionals, academic vocabulary. If the user gives no focus, use \"General Proficiency\".\n\n3. Source text:\n   The reading passage on which the complete game must be based.\n\nAsk only for information that is still missing. If the user has already supplied the source and/or settings, do not ask for them again. Do not generate the JSON until the required information is available.\n\nCEFR / CAMBRIDGE CALIBRATION\n\nTreat B2 as broadly FCE-style, C1 as CAE-style, and C2 as CPE-style in linguistic demand. For A2 and B1, use Cambridge-inspired task mechanics but calibrate the language to the stated CEFR level rather than pretending that the tasks are authentic FCE/CAE/CPE items.\n\nSTEP 2 — FIXED 15-LEVEL BLUEPRINT\n\nGenerate exactly 15 questions in this order:\n\nLevels 1–3: multiple_choice\n- Vocabulary and/or comprehension rooted in the source.\n- Exactly four options.\n- Distractors must be plausible but clearly wrong from the source.\n\nLevels 4–5: open_cloze\n- One five-underscore gap: _____\n- No options.\n- Test a natural grammatical or lexical item supported by the source-based sentence.\n\nLevels 6–8: word_formation\n- One five-underscore gap: _____\n- Give a BASE_WORD.\n- The answer must require a genuine change of form where possible. Avoid trivial pluralisation as the sole transformation unless the source and level make it genuinely appropriate.\n\nLevels 9–10: error_correction\n- Give a source-based sentence containing a clear grammatical or lexical error.\n- The intended correction must be unambiguous.\n- Include a concise error_explanation.\n- The accept array may contain the complete corrected sentence and/or a sufficiently distinctive corrected fragment. Do not use vague fragments that could accidentally match an incorrect answer.\n\nLevels 11–15: key_word_transformation\n- Give an original sentence, a keyword, and a gapped second sentence.\n- The keyword must be used unchanged in the completed answer.\n- Preserve the meaning of the original sentence.\n- Test genuine grammatical restructuring, not simple synonym replacement or copying wording from the source.\n- The \"correct\" value must contain ONLY the words that fill the gap, not the complete sentence.\n\nDIFFICULTY PROGRESSION\n\nAdapt all task content to the chosen CEFR level while still making Levels 1–15 progressively harder.\n\nA2–B1:\n- MC: literal meaning, common vocabulary, straightforward inference.\n- Open Cloze: common prepositions, articles, pronouns, conjunctions, basic collocations.\n- Word Formation: high-frequency derivations and common affixes.\n- Error Correction: agreement, tense, articles, negatives, prepositions, basic sentence structure.\n- KWT: short, controlled restructuring using high-frequency grammar.\n\nB2:\n- MC: inference, attitude, connotation, collocation, tone.\n- Open Cloze: linking words, collocations, dependent prepositions, function words.\n- Word Formation: prefixes + suffixes, negative forms, changes of word class.\n- Error Correction: relative clauses, articles, tense/aspect, collocation, complementation.\n- KWT: moderate restructuring involving two or more grammatical changes where appropriate.\n\nC1–C2:\n- MC: nuance, implicature, register, stance, fine lexical distinctions.\n- Open Cloze: subtle discourse markers, advanced collocation, less predictable function words and prepositions.\n- Word Formation: multi-stage derivation, less common affixes, sophisticated word-class changes.\n- Error Correction: inversion, modality, advanced complementation, clefting, subjunctive/formal structures where naturally supported.\n- KWT: complex but natural restructuring; avoid artificial obscurity.\n\nQUALITY RULES\n\n- Every item must be answerable from, or linguistically derived from, the source text.\n- Preserve the source's facts, names, chronology, and meaning.\n- Do not write trick questions.\n- Do not make an item harder merely by using obscure wording unrelated to the target construct.\n- For MC, \"correct\" is the 0-based index 0, 1, 2, or 3.\n- For every typed task, \"correct\" is a string.\n- The accept array must contain every genuinely valid answer variant that the app should recognise, including relevant contractions, punctuation variants, and British/American spelling where appropriate.\n- Do NOT invent extra variants merely to reach a quota. One accept entry is acceptable when only one answer is genuinely valid.\n- The app ignores case and surrounding whitespace and is tolerant of normal punctuation differences, but the JSON should still list meaningful linguistic alternatives.\n- Open Cloze may include a short \"hint\". In this app, the hint can appear as post-answer feedback; the Source Text lifeline itself displays the full source_text.\n- All gap strings must use exactly five underscores: _____\n\nSTEP 3 — JSON SCHEMA\n\nThe downloadable file must contain ONLY valid JSON. Do not place comments inside the JSON.\n\nUse exactly this root structure and field naming:\n\n{\n  \"title\": \"Short descriptive title of the lesson or topic\",\n  \"level\": \"B2\",\n  \"focus\": \"General Proficiency\",\n  \"source_text\": \"The full source passage exactly as supplied by the user.\",\n  \"questions\": [\n    {\n      \"level\": 1,\n      \"type\": \"multiple_choice\",\n      \"question\": \"Question text?\",\n      \"options\": [\"Option A\", \"Option B\", \"Option C\", \"Option D\"],\n      \"correct\": 0\n    },\n    {\n      \"level\": 4,\n      \"type\": \"open_cloze\",\n      \"context\": \"Sentence with _____ gap.\",\n      \"correct\": \"answer\",\n      \"accept\": [\"answer\"],\n      \"hint\": \"Short source-based or language-based feedback hint.\"\n    },\n    {\n      \"level\": 6,\n      \"type\": \"word_formation\",\n      \"context\": \"Sentence with _____ gap.\",\n      \"base_word\": \"BASE\",\n      \"correct\": \"derived form\",\n      \"accept\": [\"derived form\"]\n    },\n    {\n      \"level\": 9,\n      \"type\": \"error_correction\",\n      \"sentence\": \"A complete sentence containing a clear error.\",\n      \"correct\": \"The fully corrected sentence.\",\n      \"error_explanation\": \"What was wrong and why.\",\n      \"accept\": [\"The fully corrected sentence.\", \"distinctive corrected fragment\"]\n    },\n    {\n      \"level\": 11,\n      \"type\": \"key_word_transformation\",\n      \"original\": \"Original sentence.\",\n      \"keyword\": \"WORD\",\n      \"template\": \"Second sentence with _____ gap.\",\n      \"correct\": \"words filling the gap and containing WORD unchanged\",\n      \"accept\": [\"primary valid gap answer\", \"genuine alternative gap answer\"]\n    }\n  ]\n}\n\nThe example above shows representative objects only. The finished file must contain all 15 questions and the exact level/type sequence required by the blueprint.\n\nSTEP 4 — VALIDATION BEFORE SAVING\n\nCheck all of the following before creating the file:\n\n- Exactly 15 questions.\n- Levels are exactly 1 through 15, in order, with no duplicates or omissions.\n- Levels 1–3 = multiple_choice.\n- Levels 4–5 = open_cloze.\n- Levels 6–8 = word_formation.\n- Levels 9–10 = error_correction.\n- Levels 11–15 = key_word_transformation.\n- Every MC has exactly four options and a valid 0-based correct index.\n- Every typed task has a non-empty string correct answer and an accept array.\n- Every Open Cloze and Word Formation context contains exactly the intended _____ gap.\n- Every KWT template contains the _____ gap and every accepted solution uses the keyword unchanged.\n- Every Error Correction item has error_explanation.\n- KWT items test genuine restructuring rather than mere synonym substitution.\n- source_text is reproduced in full and unchanged.\n- JSON parses successfully: double quotes, correct escaping, no comments, no trailing commas.\n- No unsupported facts or invented source content.\n\nSTEP 5 — OUTPUT\n\nSave the validated result as ONE .json file suitable for direct upload into Word Millionaire.\n\nDo NOT display the full JSON inline in the chat unless the user explicitly asks for it.\nAfter creating the file, provide a single downloadable link to the .json file.";
+
+/* ── SOUND ENGINE — Cinematic Game Show ── */
+class SoundEngine {
+  constructor() {
+    this.ctx=null;this.muted=false;this.tickInterval=null;this.loopNodes=[];this.loopIntervals=[];this.intensity=0;this.masterGain=null;
+  }
+  init(){
+    if(this.ctx) return;
+    try{this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.masterGain=this.ctx.createGain();this.masterGain.gain.value=1.0;this.masterGain.connect(this.ctx.destination);}catch(e){}
+  }
+  _osc(freq,type,dur,gv=0.15,del=0){
+    if(!this.ctx||this.muted)return;const o=this.ctx.createOscillator(),g=this.ctx.createGain();
+    o.type=type;o.frequency.value=freq;const now=this.ctx.currentTime+del;
+    g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(gv,now+0.015);
+    if(dur>0.5){g.gain.setValueAtTime(gv,now+dur*0.3);g.gain.exponentialRampToValueAtTime(gv*0.3,now+dur*0.7);g.gain.exponentialRampToValueAtTime(0.001,now+dur);}
+    else{g.gain.exponentialRampToValueAtTime(0.001,now+dur);}
+    o.connect(g);g.connect(this.masterGain);o.start(now);o.stop(now+dur+0.1);
+  }
+  _pad(freqs,type,gv,fadeIn=1.0){
+    if(!this.ctx||this.muted)return null;const m=this.ctx.createGain();const now=this.ctx.currentTime;
+    m.gain.setValueAtTime(0,now);m.gain.linearRampToValueAtTime(gv,now+fadeIn);m.connect(this.masterGain);
+    const oscs=freqs.map(f=>{const o=this.ctx.createOscillator();o.type=type;o.frequency.value=f;
+      const lfo=this.ctx.createOscillator(),lg=this.ctx.createGain();lfo.frequency.value=0.3+Math.random()*0.4;lg.gain.value=f*0.003;
+      lfo.connect(lg);lg.connect(o.frequency);lfo.start();o.connect(m);o.start();return{osc:o,lfo};});
+    return{oscs,gain:m};
+  }
+  _stopPad(pad,fadeOut=0.8){
+    if(!pad)return;const now=this.ctx.currentTime;
+    try{pad.gain.gain.cancelScheduledValues(now);pad.gain.gain.setValueAtTime(pad.gain.gain.value,now);
+      pad.gain.gain.linearRampToValueAtTime(0.001,now+fadeOut);
+      pad.oscs.forEach(o=>{try{o.osc.stop(now+fadeOut+0.1);o.lfo.stop(now+fadeOut+0.1);}catch(e){}});
+    }catch(e){}
+  }
+  _bassPulse(freq,gv=0.12){
+    if(!this.ctx||this.muted)return;const now=this.ctx.currentTime;
+    const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type="sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(gv,now+0.015);g.gain.exponentialRampToValueAtTime(gv*0.5,now+0.06);g.gain.exponentialRampToValueAtTime(gv*0.15,now+0.25);g.gain.exponentialRampToValueAtTime(0.001,now+0.6);
+    const o2=this.ctx.createOscillator(),g2=this.ctx.createGain();o2.type="sine";o2.frequency.value=freq/2;
+    g2.gain.setValueAtTime(0,now);g2.gain.linearRampToValueAtTime(gv*0.7,now+0.01);g2.gain.exponentialRampToValueAtTime(0.001,now+0.45);
+    o.connect(g);g.connect(this.masterGain);o2.connect(g2);g2.connect(this.masterGain);
+    o.start(now);o.stop(now+0.7);o2.start(now);o2.stop(now+0.5);
+  }
+  _noise(dur,gv=0.06,del=0){
+    if(!this.ctx||this.muted)return;const sz=this.ctx.sampleRate*dur,buf=this.ctx.createBuffer(1,sz,this.ctx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<sz;i++)d[i]=Math.random()*2-1;const s=this.ctx.createBufferSource();s.buffer=buf;
+    const g=this.ctx.createGain(),f=this.ctx.createBiquadFilter();f.type="bandpass";f.frequency.value=800;
+    const now=this.ctx.currentTime+del;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(gv,now+0.01);g.gain.exponentialRampToValueAtTime(0.001,now+dur);
+    s.connect(f);f.connect(g);g.connect(this.masterGain);s.start(now);s.stop(now+dur);
+  }
+  _stinger(freqs,type,dur,gv,del=0){
+    freqs.forEach(f=>{this._osc(f,type,dur,gv,del);this._osc(f*2,"sine",dur*0.8,gv*0.2,del+0.01);this._osc(f*3,"sine",dur*0.5,gv*0.06,del+0.02);});
+  }
+  _sweep(sf,ef,dur,gv=0.03,del=0){
+    if(!this.ctx||this.muted)return;const o=this.ctx.createOscillator(),g=this.ctx.createGain(),flt=this.ctx.createBiquadFilter();
+    o.type="sawtooth";const now=this.ctx.currentTime+del;o.frequency.setValueAtTime(sf,now);o.frequency.exponentialRampToValueAtTime(ef,now+dur);
+    flt.type="lowpass";flt.frequency.setValueAtTime(200,now);flt.frequency.exponentialRampToValueAtTime(4000,now+dur*0.7);flt.frequency.exponentialRampToValueAtTime(500,now+dur);flt.Q.value=2;
+    g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(gv,now+dur*0.15);g.gain.setValueAtTime(gv,now+dur*0.6);g.gain.exponentialRampToValueAtTime(0.001,now+dur);
+    o.connect(flt);flt.connect(g);g.connect(this.masterGain);o.start(now);o.stop(now+dur+0.1);
+  }
+  /* HIGH-LEVEL SOUNDS */
+  introStinger(){
+    this.init();if(!this.ctx||this.muted)return;
+    const drone=this._pad([55,82.41],"sine",0.06,1.5);const pad1=this._pad([146.83,174.61,220.00,293.66],"sine",0.04,2.0);
+    setTimeout(()=>{if(this.muted)return;this._pad([440,523.25,659.25],"triangle",0.02,1.5);},1200);
+    [55,61.74,65.41,73.42,82.41,87.31,98,110,123.47,130.81].forEach((f,i)=>{setTimeout(()=>{if(!this.muted)this._bassPulse(f,0.05+i*0.012);},i*340);});
+    this._sweep(60,800,3.5,0.03,0.3);
+    setTimeout(()=>{if(this.muted)return;this._stinger([146.83,220,293.66],"sine",0.6,0.06,0);this._noise(0.3,0.02,0);},1800);
+    setTimeout(()=>{if(this.muted)return;this._stinger([146.83,220,293.66,440],"sine",2.5,0.09,0);this._bassPulse(73.42,0.16);this._noise(0.4,0.03,0);
+      [1318.51,1174.66,1046.50,880,783.99].forEach((f,i)=>{this._osc(f,"sine",1.5-i*0.2,0.03,i*0.12);});},2800);
+    setTimeout(()=>{this._stopPad(drone,2.0);this._stopPad(pad1,2.0);},4500);
+  }
+  letsPlay(){
+    this.init();if(!this.ctx||this.muted)return;
+    this._bassPulse(73.42,0.14);this._bassPulse(146.83,0.08);
+    this._stinger([146.83,174.61,220],"sine",0.4,0.07,0);this._stinger([174.61,220,261.63],"sine",0.4,0.08,0.3);
+    this._stinger([220,261.63,329.63],"sine",0.4,0.09,0.6);this._stinger([293.66,369.99,440,587.33],"sine",1.5,0.11,0.9);
+    this._bassPulse(146.83,0.12);setTimeout(()=>this._bassPulse(73.42,0.08),900);
+    [880,1174.66,1318.51,1760].forEach((f,i)=>{this._osc(f,"sine",1.2,0.025,0.95+i*0.08);});
+  }
+  startTick(){
+    this.init();this.stopTick();if(!this.ctx||this.muted)return;
+    const bpm=this.intensity<5?66:this.intensity<10?78:92;const interval=60000/bpm;
+    const bf=this.intensity<5?73.42:this.intensity<10?82.41:87.31;const bg=0.06+this.intensity*0.004;
+    const pf=this.intensity<5?[146.83,174.61,220]:this.intensity<10?[138.59,164.81,207.65]:[130.81,155.56,196];
+    const pg=0.025+this.intensity*0.002;
+    const pad=this._pad(pf,"sine",pg,2.0);const pad2=this._pad(pf.map(f=>f*2),"triangle",pg*0.25,3.0);
+    const drone=this.intensity>=8?this._pad([bf/2,bf*0.75],"sine",0.02,2.0):null;
+    this.loopNodes.push(pad,pad2,drone);
+    let beat=0;const pulse=()=>{if(this.muted)return;
+      if(beat%2===0){this._bassPulse(bf,bg);if(this.intensity>=6)this._osc(bf*2,"sine",0.3,0.015,0.02);}
+      else{this._bassPulse(bf*1.5,bg*0.35);}
+      if(this.intensity>=10)this._osc(2800,"sine",0.01,0.02,0);
+      if(beat%8===0&&beat>0&&this.intensity>=4)this._osc(pf[0]*4,"sine",1.5,0.01,0);
+      beat++;};
+    pulse();this.tickInterval=setInterval(pulse,interval);
+  }
+  startFastTick(){
+    this.init();this.stopTick();if(!this.ctx||this.muted)return;
+    const pad=this._pad([233.08,261.63,311.13],"sawtooth",0.015,0.5);const pad2=this._pad([116.54,130.81],"sine",0.04,0.5);
+    const pad3=this._pad([932.33,987.77],"sine",0.008,1.0);this.loopNodes.push(pad,pad2,pad3);
+    let beat=0;const pulse=()=>{if(this.muted)return;const f=beat%2===0?87.31:110;this._bassPulse(f,0.1);
+      this._osc(2400+(beat%3)*200,"sine",0.015,0.025,0);
+      if(beat%4===0){this._osc(55,"sine",0.2,0.07,0);this._noise(0.08,0.015,0);}beat++;};
+    pulse();this.tickInterval=setInterval(pulse,320);
+  }
+  stopTick(){
+    if(this.tickInterval){clearInterval(this.tickInterval);this.tickInterval=null;}
+    this.loopIntervals.forEach(i=>clearInterval(i));this.loopIntervals=[];
+    this.loopNodes.forEach(n=>this._stopPad(n,0.6));this.loopNodes=[];
+  }
+  correct(){
+    this.init();if(!this.ctx||this.muted)return;this._bassPulse(130.81,0.13);
+    this._stinger([220,261.63,329.63],"sine",0.35,0.08,0);this._stinger([261.63,329.63,392],"sine",0.35,0.09,0.25);
+    this._stinger([329.63,392,493.88],"sine",0.4,0.1,0.50);this._stinger([392,493.88,587.33,783.99],"sine",2.0,0.11,0.80);
+    setTimeout(()=>this._bassPulse(130.81,0.1),800);setTimeout(()=>this._bassPulse(98,0.06),1200);
+    [1567.98,1318.51,1174.66,1046.50,987.77].forEach((f,i)=>{this._osc(f,"sine",1.5,0.025,0.85+i*0.1);});
+    this._noise(0.5,0.015,0.8);
+  }
+  wrong(){
+    this.init();if(!this.ctx||this.muted)return;
+    this._stinger([246.94,293.66,349.23],"sawtooth",0.6,0.06,0);this._stinger([220,261.63,311.13],"sawtooth",0.6,0.07,0.35);
+    this._stinger([196,233.08,293.66],"sawtooth",0.7,0.08,0.70);this._stinger([174.61,207.65,261.63,349.23],"sawtooth",2.5,0.09,1.05);
+    this._bassPulse(73.42,0.14);setTimeout(()=>this._bassPulse(55,0.12),400);setTimeout(()=>this._bassPulse(41.2,0.1),800);
+    this._osc(35,"sine",3.0,0.05,0.3);this._noise(0.6,0.03,0.1);this._noise(0.4,0.02,0.7);this._osc(880,"sine",3.0,0.02,1.0);
+  }
+  finalAnswer(){
+    this.init();if(!this.ctx||this.muted)return;
+    this._stinger([146.83,174.61,220,293.66],"sine",0.12,0.13,0);this._noise(0.1,0.05,0);this._bassPulse(73.42,0.14);
+    const tp=this._pad([146.83,220,293.66,440],"triangle",0.05,0.2);this._osc(55,"sine",2.0,0.04,0.15);
+    setTimeout(()=>{if(!this.muted)this._bassPulse(73.42,0.1);},250);setTimeout(()=>{if(!this.muted)this._bassPulse(73.42,0.07);},500);
+    setTimeout(()=>{if(!this.muted)this._bassPulse(73.42,0.04);},750);this._osc(880,"sine",1.8,0.015,0.2);
+    setTimeout(()=>this._stopPad(tp,0.5),1500);
+  }
+  levelUp(){
+    this.init();if(!this.ctx||this.muted)return;
+    this._stinger([220,277.18,329.63],"sine",0.25,0.07,0);this._stinger([261.63,329.63,392],"sine",0.25,0.08,0.15);
+    this._stinger([329.63,392,523.25],"sine",0.6,0.09,0.30);this._bassPulse(130.81,0.08);
+    this._osc(1046.50,"sine",0.8,0.02,0.35);this._osc(1318.51,"sine",0.7,0.015,0.4);
+  }
+  safeHaven(){
+    this.init();if(!this.ctx||this.muted)return;this._bassPulse(130.81,0.15);this._bassPulse(65.41,0.08);
+    this._stinger([261.63,329.63,392,523.25],"sine",0.4,0.09,0);this._stinger([329.63,392,523.25,659.25],"sine",0.4,0.1,0.3);
+    this._stinger([392,523.25,659.25,783.99],"sine",2.5,0.11,0.6);
+    [1567.98,1396.91,1318.51,1174.66,1046.50,987.77,880].forEach((f,i)=>{this._osc(f,"sine",1.8,0.02,0.65+i*0.1);});
+    setTimeout(()=>this._bassPulse(130.81,0.1),600);setTimeout(()=>this._bassPulse(65.41,0.08),900);this._noise(0.8,0.015,0.6);
+  }
+  questionReveal(){
+    this.init();if(!this.ctx||this.muted)return;
+    this._osc(146.83,"triangle",0.15,0.04,0);this._osc(174.61,"triangle",0.15,0.04,0.1);this._osc(220,"triangle",0.15,0.05,0.2);
+    this._stinger([146.83,220,293.66],"sine",0.8,0.06,0.32);this._bassPulse(73.42,0.06);this._osc(880,"sine",0.5,0.01,0.35);
+  }
+  timeWarning(){
+    this.init();if(!this.ctx||this.muted)return;
+    this._osc(880,"square",0.08,0.06,0);this._osc(880,"square",0.08,0.06,0.12);this._osc(1108.73,"square",0.12,0.08,0.24);
+    this._bassPulse(87.31,0.07);this._noise(0.15,0.02,0.24);
+  }
+  lifeline(){
+    this.init();if(!this.ctx||this.muted)return;
+    this._osc(440,"sine",0.18,0.05,0);this._osc(554.37,"sine",0.18,0.05,0.1);this._osc(659.25,"sine",0.18,0.06,0.2);
+    this._osc(880,"sine",0.4,0.07,0.3);this._osc(1760,"sine",0.5,0.025,0.35);this._osc(2637,"sine",0.4,0.015,0.4);this._bassPulse(220,0.04);
+  }
+  millionaire(){
+    this.init();if(!this.ctx||this.muted)return;
+    this._bassPulse(65.41,0.16);this._bassPulse(130.81,0.1);
+    this._stinger([261.63,329.63,392,523.25],"sine",0.7,0.1,0);this._stinger([329.63,415.3,493.88,659.25],"sine",0.7,0.1,0.55);
+    this._bassPulse(82.41,0.12);
+    setTimeout(()=>{if(this.muted)return;this._stinger([392,493.88,587.33,783.99],"sine",0.8,0.11,0);this._bassPulse(98,0.13);},1100);
+    setTimeout(()=>{if(this.muted)return;this._stinger([523.25,659.25,783.99,1046.50],"sine",3.0,0.12,0);this._bassPulse(130.81,0.15);this._bassPulse(65.41,0.1);
+      [2093,1975.53,1760,1567.98,1396.91,1318.51,1174.66,1046.50].forEach((f,i)=>{this._osc(f,"sine",2.5,0.025,i*0.08);});
+      this._noise(1.0,0.025,0);this._osc(55,"sine",3.0,0.05,0);},1800);
+    setTimeout(()=>{if(this.muted)return;const fd=this._pad([130.81,261.63,392],"sine",0.04,1.0);setTimeout(()=>this._stopPad(fd,2.5),1500);},2500);
+  }
+  walkAway(){
+    this.init();if(!this.ctx||this.muted)return;
+    this._stinger([220,261.63,329.63],"sine",0.7,0.06,0);this._stinger([196,233.08,293.66],"sine",0.7,0.06,0.5);
+    this._stinger([174.61,207.65,261.63],"sine",0.7,0.07,1.0);this._stinger([146.83,174.61,220,293.66],"sine",2.5,0.08,1.5);
+    this._bassPulse(110,0.06);setTimeout(()=>this._bassPulse(87.31,0.05),500);setTimeout(()=>this._bassPulse(73.42,0.04),1000);
+    this._osc(55,"sine",3.5,0.035,0.5);this._osc(659.25,"sine",3.0,0.015,1.5);
+  }
+  buttonHover(){this.init();this._osc(600,"sine",0.06,0.02,0);}
+  buttonClick(){this.init();this._osc(800,"sine",0.08,0.04,0);this._osc(1200,"sine",0.06,0.03,0.02);}
+  setIntensity(level){this.intensity=level;}
+  setMuted(m){
+    this.muted=m;
+    if(this.masterGain&&this.ctx){
+      this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+      this.masterGain.gain.setValueAtTime(m?0:1,this.ctx.currentTime);
+    }
+  }
+}
+
+/* == HELPERS == */
+function normalize(s){return s.toLowerCase().trim().replace(/\s+/g," ").replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');}
+function checkAnswer(ua,q){
+  const n=normalize(String(ua));if(!n) return false;
+  if(q.type==="multiple_choice") return ua===q.correct;
+  const va=[q.correct,...(q.accept||[])];
+  if(q.type==="error_correction"){for(const a of va){const na=normalize(a);if(n.includes(na)||(na.includes(n)&&n.length>5)) return true;}return false;}
+  for(const a of va){const na=normalize(a);if(n===na||n.replace(/[.,;!?]/g,"")===na.replace(/[.,;!?]/g,"")) return true;}return false;
+}
+function validateGameData(d){
+  const expected=["multiple_choice","multiple_choice","multiple_choice","open_cloze","open_cloze","word_formation","word_formation","word_formation","error_correction","error_correction","key_word_transformation","key_word_transformation","key_word_transformation","key_word_transformation","key_word_transformation"];
+  const fail=msg=>({ok:false,message:msg});
+  if(!d||typeof d!=="object"||Array.isArray(d)) return fail("The JSON root must be an object.");
+  if(!Array.isArray(d.questions)||d.questions.length!==15) return fail("The game must contain exactly 15 questions.");
+  if(typeof d.source_text!=="string"||!d.source_text.trim()) return fail("The JSON must include a non-empty 'source_text'.");
+  for(let i=0;i<15;i++){
+    const q=d.questions[i],n=i+1,type=expected[i];
+    if(!q||typeof q!=="object") return fail(`Question ${n} must be an object.`);
+    if(q.level!==n) return fail(`Question ${n} must have "level": ${n}.`);
+    if(q.type!==type) return fail(`Question ${n} must use type "${type}".`);
+    if(type==="multiple_choice"){
+      if(typeof q.question!=="string"||!q.question.trim()) return fail(`Question ${n} needs a non-empty 'question'.`);
+      if(!Array.isArray(q.options)||q.options.length!==4||q.options.some(o=>typeof o!=="string"||!o.trim())) return fail(`Question ${n} must have exactly four text options.`);
+      if(!Number.isInteger(q.correct)||q.correct<0||q.correct>3) return fail(`Question ${n} needs a 0-based integer 'correct' index from 0 to 3.`);
+    }else{
+      if(typeof q.correct!=="string"||!q.correct.trim()) return fail(`Question ${n} needs a non-empty string 'correct' answer.`);
+      if(!Array.isArray(q.accept)||q.accept.some(a=>typeof a!=="string"||!a.trim())) return fail(`Question ${n} needs an 'accept' array of valid text answers.`);
+      if(type==="open_cloze"||type==="word_formation"){
+        if(typeof q.context!=="string"||!q.context.includes("_____")) return fail(`Question ${n} must contain a five-underscore gap (_____) in 'context'.`);
+      }
+      if(type==="word_formation"&&(typeof q.base_word!=="string"||!q.base_word.trim())) return fail(`Question ${n} needs a 'base_word'.`);
+      if(type==="error_correction"){
+        if(typeof q.sentence!=="string"||!q.sentence.trim()) return fail(`Question ${n} needs a 'sentence'.`);
+        if(typeof q.error_explanation!=="string"||!q.error_explanation.trim()) return fail(`Question ${n} needs an 'error_explanation'.`);
+      }
+      if(type==="key_word_transformation"){
+        if(typeof q.original!=="string"||!q.original.trim()||typeof q.keyword!=="string"||!q.keyword.trim()) return fail(`Question ${n} needs both 'original' and 'keyword'.`);
+        if(typeof q.template!=="string"||!q.template.includes("_____")) return fail(`Question ${n} must contain a five-underscore gap (_____) in 'template'.`);
+      }
+    }
+  }
+  return {ok:true};
+}
+function getSafeHavenPrize(level){const safe=[...LEVELS].reduce((a,l,i)=>(i<level&&l.safe)?i:a,-1);return safe>=0?LEVELS[safe]:{amount:"\u00a30",val:0};}
+function getLeaderboard(){try{return JSON.parse(localStorage.getItem('wm_leaderboard')||'[]');}catch(e){return[];}}
+function saveToLeaderboard(entry){const lb=getLeaderboard();lb.push({...entry,date:Date.now()});lb.sort((a,b)=>b.prize-a.prize);localStorage.setItem('wm_leaderboard',JSON.stringify(lb.slice(0,20)));}
+
+const bg={minHeight:"100vh",background:"linear-gradient(160deg,#050816cc 0%,#0a0e27cc 30%,#0d1542aa 60%,#0a0e27cc 100%)",fontFamily:"'DM Sans',sans-serif",color:"#e8eaf6"};
+const orb={fontFamily:"'Orbitron',monospace"};
+const card3d={background:"linear-gradient(145deg,#0f1740f0,#1a237e30)",borderRadius:10,boxShadow:"0 6px 20px rgba(0,0,0,0.4),inset 0 1px 0 #ffffff06,inset 0 -1px 0 #00000040"};
+
+/* 3D Diamond Component */
+function Diamond3D({size=60,style={}}){
+  return <div style={{width:size,height:size,perspective:200,transformStyle:"preserve-3d",...style}}>
+    <div style={{width:"100%",height:"100%",position:"relative",transformStyle:"preserve-3d",animation:"diamondRotate 4s linear infinite"}}>
+      {/* Front face */}
+      <div style={{position:"absolute",inset:0,background:"linear-gradient(135deg,#fdd835,#f5c518 40%,#e6a800)",borderRadius:size*0.12,transform:"translateZ("+size*0.08+"px)",boxShadow:"0 0 30px #f5c51860,inset 0 -"+size*0.15+"px "+size*0.3+"px #e6a80060,inset 0 "+size*0.1+"px "+size*0.2+"px #fff6",display:"flex",alignItems:"center",justifyContent:"center"}}>
+        <span style={{fontSize:size*0.45,filter:"drop-shadow(0 2px 4px rgba(0,0,0,0.3))"}}>{"\ud83d\udc8e"}</span>
+      </div>
+      {/* Back face */}
+      <div style={{position:"absolute",inset:0,background:"linear-gradient(135deg,#e6a800,#b8860b)",borderRadius:size*0.12,transform:"translateZ(-"+size*0.08+"px) rotateY(180deg)"}}/>
+      {/* Edge glow */}
+      <div style={{position:"absolute",inset:-2,borderRadius:size*0.14,border:"2px solid #f5c51840",transform:"translateZ("+size*0.04+"px)",boxShadow:"0 0 20px #f5c51830"}}/>
+    </div>
+  </div>;
+}
+
+/* == INTRO SCREEN == */
+function IntroScreen({gameData,onStart,sfx,mode,teamNames}){
+  const [phase,setPhase]=useState(0);
+  useEffect(()=>{sfx.introStinger();const t=[setTimeout(()=>setPhase(1),400),setTimeout(()=>setPhase(2),1200),setTimeout(()=>setPhase(3),2200),setTimeout(()=>setPhase(4),3400),setTimeout(()=>setPhase(5),4600)];return()=>t.forEach(clearTimeout);},[sfx]);
+  const types=["multiple_choice","open_cloze","word_formation","error_correction","key_word_transformation"];
+  const ranges=["1\u20133","4\u20135","6\u20138","9\u201310","11\u201315"];
+  const emojis=["\ud83d\udcdd","\u270f\ufe0f","\ud83d\udd24","\ud83d\udd0d","\ud83d\udd04"];
+  const modeLabel=mode==='practice'?'\ud83c\udfaf Practice Mode':mode==='team'?'\ud83d\udc65 Team Mode':'\ud83c\udfc6 Classic Mode';
+  return(
+    <div style={{minHeight:"100vh",background:"linear-gradient(160deg,#020510aa 0%,#050a1aaa 30%,#0a123599 60%,#050a1aaa 100%)",backgroundSize:"400% 400%",animation:"bgPan 12s ease infinite",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:24,position:"relative",overflow:"hidden"}}>
+      {phase>=1&&<div style={{animation:"scaleIn 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards",marginBottom:20}}><Diamond3D size={80}/></div>}
+      {phase>=2&&<div style={{animation:"introReveal 1s cubic-bezier(0.34,1.56,0.64,1) forwards",textAlign:"center"}}><h1 style={{...orb,fontWeight:900,fontSize:38,marginBottom:4,background:"linear-gradient(135deg,#f5c518,#ff8f00,#f5c518,#ff8f00)",backgroundSize:"200% auto",animation:"shimmer 3s linear infinite",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",letterSpacing:2}}>WORD</h1><h1 style={{...orb,fontWeight:900,fontSize:26,color:"#e8eaf6",letterSpacing:6,marginTop:0}}>MILLIONAIRE</h1></div>}
+      {phase>=3&&<div style={{animation:"slideUp 0.8s ease-out forwards",marginTop:24,textAlign:"center",maxWidth:500}}>
+        <span style={{...orb,fontSize:10,padding:"4px 14px",borderRadius:20,background:mode==='team'?"#ce93d815":mode==='practice'?"#81c78415":"#f5c51815",border:"1px solid "+(mode==='team'?"#ce93d830":mode==='practice'?"#81c78430":"#f5c51830"),color:mode==='team'?"#ce93d8":mode==='practice'?"#81c784":"#f5c518",display:"inline-block",marginBottom:12}}>{modeLabel}</span>
+        <p style={{...orb,fontSize:10,color:"#4fc3f7",letterSpacing:3,marginBottom:10,textTransform:"uppercase"}}>Today's Challenge</p>
+        <p style={{fontSize:18,color:"#e8eaf6",fontWeight:600,lineHeight:1.5}}>{gameData.title||"Custom Challenge"}</p>
+        {gameData.level&&<span style={{display:"inline-block",marginTop:10,padding:"4px 14px",borderRadius:20,background:"#f5c51815",border:"1px solid #f5c51830",...orb,fontSize:11,color:"#f5c518"}}>Level {gameData.level}</span>}
+        {mode==='team'&&<p style={{color:"#ce93d8",fontSize:13,marginTop:10}}>{teamNames[0]} vs {teamNames[1]}</p>}
+      </div>}
+      {phase>=4&&<div style={{animation:"slideUp 0.8s ease-out forwards",marginTop:28,display:"flex",flexDirection:"column",gap:5,width:"100%",maxWidth:400}}>
+        <p style={{...orb,fontSize:9,color:"#8892b0",letterSpacing:3,textAlign:"center",marginBottom:4}}>CHALLENGE PROGRESSION</p>
+        {types.map((type,i)=><div key={type} style={{display:"flex",alignItems:"center",gap:10,padding:"8px 14px",borderRadius:8,...card3d,background:TYPE_COLORS[type]+"08",border:"1px solid "+TYPE_COLORS[type]+"25",animation:"slideRight 0.4s ease-out "+i*0.1+"s both",boxShadow:"0 4px 12px rgba(0,0,0,0.3),inset 0 1px 0 "+TYPE_COLORS[type]+"10"}}><span style={{...orb,fontSize:9,color:"#8892b0",minWidth:36}}>{ranges[i]}</span><span style={{width:10,height:10,borderRadius:3,flexShrink:0,background:TYPE_COLORS[type],boxShadow:"0 0 8px "+TYPE_COLORS[type]+"60"}}/><span style={{fontSize:13,color:TYPE_COLORS[type],fontWeight:500}}>{TYPE_LABELS[type]}</span><span style={{marginLeft:"auto",fontSize:12,opacity:0.4}}>{emojis[i]}</span></div>)}
+      </div>}
+      {phase>=5&&<><button onClick={()=>{sfx.letsPlay();setTimeout(onStart,400);}} onMouseEnter={()=>sfx.buttonHover()} className="btn3d-gold" style={{animation:"fadeInScale 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards, glow 2s ease-in-out infinite",marginTop:32,fontSize:15,fontWeight:900,letterSpacing:3,padding:"16px 48px",borderRadius:12}}>LET'S PLAY</button>
+        <p style={{animation:"fadeIn 0.6s ease-out 0.3s both",marginTop:14,fontSize:12,color:"#8892b070"}}>{mode==='practice'?'No timer \u00b7 Learn at your pace':'15 questions \u00b7 4 lifelines \u00b7 3 safe havens'}</p></>}
+    </div>);
+}
+
+/* == MONEY LADDER == */
+function MoneyLadder({currentLevel,gameState}){
+  return <div style={{display:"flex",flexDirection:"column",gap:3,...orb,fontSize:13}}>
+    {[...LEVELS].reverse().map((lv,ri)=>{const i=LEVELS.length-1-ri;const cur=i===currentLevel&&gameState==="playing";const past=i<currentLevel;
+    return <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 10px",borderRadius:6,background:cur?"linear-gradient(180deg,#fdd835,#f5c518 40%,#e6a800)":past?"linear-gradient(180deg,#1a237e40,#0d134230)":"linear-gradient(180deg,#0d134215,#0d134208)",color:cur?"#0a0e27":past?"#4fc3f766":lv.safe?"#f5c518":"#8892b0",fontWeight:cur?900:lv.safe?700:400,transition:"all 0.3s",transform:cur?"scale(1.06) translateZ(4px)":"scale(1)",boxShadow:cur?"0 3px 0 #b8860b,0 4px 10px rgba(0,0,0,0.4),inset 0 1px 0 #fff3":past?"inset 0 1px 0 #4fc3f708":"inset 0 1px 0 #ffffff04",borderBottom:cur?"none":"1px solid #ffffff04"}}><span style={{width:18,textAlign:"right",opacity:0.5,fontSize:10}}>{i+1}</span><span style={{flex:1}}>{lv.amount}</span>{lv.safe&&<span style={{fontSize:9,opacity:0.7,filter:"drop-shadow(0 0 3px #f5c518)"}}>{"⭐"}</span>}</div>})}
+  </div>;
+}
+
+/* == TIMER == */
+function TimerBar({seconds,maxSeconds,onTimeUp}){
+  const pct=seconds/maxSeconds;const color=pct>0.5?"#4fc3f7":pct>0.2?"#ffb74d":"#ef5350";
+  useEffect(()=>{if(seconds<=0) onTimeUp();},[seconds,onTimeUp]);
+  return <div style={{display:"flex",alignItems:"center",gap:10}}>
+    <div className="timer3d-track"><div className="timer3d-fill" style={{width:pct*100+"%",background:color,color}}/></div>
+    <span style={{...orb,fontSize:17,color,fontWeight:700,minWidth:32,textAlign:"right",textShadow:"0 0 10px "+color+"40"}}>{seconds}</span></div>;
+}
+
+/* == LIFELINES == */
+function Lifelines({lifelines,onUse,currentQuestion,sfx,mode}){
+  const isMC=currentQuestion?.type==="multiple_choice";
+  const items=[
+    {id:"fifty",icon:isMC?"50:50":"#\u20e3",label:isMC?"50:50":"Length"},
+    {id:"audience",icon:"\ud83d\udcca",label:"Audience"},
+    {id:"phone",icon:"\ud83d\udcde",label:"Phone"},
+    {id:"context",icon:"\ud83d\udcd6",label:"Source Text"}
+  ];
+  const canUse=id=>{if(lifelines[id]) return false;if(id==="fifty"&&!isMC) return true;return true;};
+  return <div style={{display:"flex",gap:8,justifyContent:"center",flexWrap:"wrap"}}>
+    {items.map(item=>{const used=lifelines[item.id];const ok=canUse(item.id);
+    return <button key={item.id} className={"btn3d-lifeline"+(used?" used":"")} onClick={()=>{if(!used&&ok){sfx.lifeline();onUse(item.id);}}} onMouseEnter={()=>!used&&ok&&sfx.buttonHover()} style={{cursor:used||!ok?"not-allowed":"pointer",opacity:!used&&!ok?0.3:undefined}}><div>{item.icon}</div><div style={{fontSize:9,fontFamily:"'DM Sans'",marginTop:2,fontWeight:500}}>{item.label}</div></button>})}
+  </div>;
+}
+
+/* == AUDIENCE POLL MODAL == */
+function AudiencePollModal({question,onClose}){
+  const isMC=question.type==="multiple_choice";
+  const labels=["A","B","C","D"];
+  const pcts=useMemo(()=>{
+    if(isMC){
+      const r=question.options.map((_,i)=>{
+        if(i===question.correct) return 35+Math.random()*30;
+        return 5+Math.random()*15;
+      });
+      const sum=r.reduce((a,b)=>a+b,0);
+      return r.map(v=>Math.round(v/sum*100));
+    }
+    // For typed: show scrambled hint
+    return null;
+  },[question]);
+  const hint=useMemo(()=>{
+    if(isMC) return null;
+    const ans=question.correct;
+    const chars=ans.split('');
+    const revealed=chars.map((c,i)=>i===0||i===chars.length-1||Math.random()>0.5?c:'_');
+    return revealed.join('');
+  },[question]);
+  return <div style={{position:"fixed",inset:0,background:"#0a0e27ee",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:20}} onClick={onClose}>
+    <div onClick={e=>e.stopPropagation()} className="panel3d" style={{padding:28,maxWidth:400,width:"100%",animation:"fadeInScale 0.3s ease-out"}}>
+      <h3 style={{...orb,color:"#f5c518",fontSize:14,marginBottom:20,letterSpacing:2}}>{"\ud83d\udcca"} AUDIENCE POLL</h3>
+      {isMC?<div style={{display:"flex",flexDirection:"column",gap:10}}>
+        {question.options.map((opt,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:10}}>
+          <span style={{...orb,fontSize:11,color:"#f5c518",width:16}}>{labels[i]}</span>
+          <div style={{flex:1,height:28,background:"linear-gradient(180deg,#0a1235,#1a237e40)",borderRadius:6,overflow:"hidden",boxShadow:"inset 0 2px 4px rgba(0,0,0,0.5),0 1px 0 #ffffff06"}}>
+            <div style={{width:pcts[i]+"%",height:"100%",background:i===question.correct?"linear-gradient(180deg,#fdd835,#f5c518 40%,#e6a800)":"linear-gradient(180deg,#4fc3f760,#4fc3f730)",borderRadius:6,animation:"barGrow 0.8s ease-out "+(i*0.15)+"s both",boxShadow:i===question.correct?"0 0 10px #f5c51840,inset 0 1px 0 #fff3":"inset 0 1px 0 #fff1"}}/>
+          </div>
+          <span style={{...orb,fontSize:11,color:"#8892b0",minWidth:32,textAlign:"right"}}>{pcts[i]}%</span>
+        </div>)}
+      </div>:
+      <div style={{textAlign:"center"}}>
+        <p style={{color:"#8892b0",fontSize:13,marginBottom:12}}>The audience suggests:</p>
+        <p style={{fontFamily:"'JetBrains Mono'",fontSize:20,color:"#f5c518",letterSpacing:3}}>{hint}</p>
+      </div>}
+      <button onClick={onClose} className="btn3d-ghost" style={{marginTop:20,width:"100%",textAlign:"center"}}>CLOSE</button>
+    </div>
+  </div>;
+}
+
+/* == PHONE A FRIEND MODAL == */
+function PhoneAFriendModal({question,onClose}){
+  const isMC=question.type==="multiple_choice";
+  const [dots,setDots]=useState(0);
+  const [revealed,setRevealed]=useState(false);
+  useEffect(()=>{const t=setInterval(()=>setDots(d=>{if(d>=3){setRevealed(true);clearInterval(t);return 3;}return d+1;}),600);return()=>clearInterval(t);},[]);
+  const friendAnswer=useMemo(()=>{
+    if(isMC){
+      const correct=question.options[question.correct];
+      const labels=["A","B","C","D"];
+      return `I'm fairly sure it's ${labels[question.correct]}: "${correct}"`;
+    }
+    const ans=question.correct;
+    return `I think the answer starts with "${ans[0].toUpperCase()}" and ends with "${ans[ans.length-1]}" \u2014 it's ${ans.split(' ').length} word${ans.split(' ').length>1?'s':''} long.`;
+  },[question]);
+  return <div style={{position:"fixed",inset:0,background:"#0a0e27ee",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:20}} onClick={onClose}>
+    <div onClick={e=>e.stopPropagation()} className="panel3d" style={{padding:28,maxWidth:420,width:"100%",animation:"fadeInScale 0.3s ease-out"}}>
+      <h3 style={{...orb,color:"#f5c518",fontSize:14,marginBottom:16,letterSpacing:2}}>{"\ud83d\udcde"} PHONE A FRIEND</h3>
+      {!revealed?<div style={{textAlign:"center",padding:20}}>
+        <p style={{...orb,fontSize:13,color:"#4fc3f7",animation:"pulse 1s infinite"}}>Calling{".".repeat(dots)}</p>
+      </div>:
+      <div style={{background:"#1a237e20",borderLeft:"3px solid #f5c518",padding:"14px 18px",borderRadius:"0 8px 8px 0"}}>
+        <p style={{fontSize:14,color:"#e8eaf6",lineHeight:1.7,fontStyle:"italic"}}>"{friendAnswer}"</p>
+        <p style={{fontSize:11,color:"#8892b0",marginTop:8}}>Your friend is {Math.random()>0.3?"fairly confident":"not 100% sure"}</p>
+      </div>}
+      <button onClick={onClose} className="btn3d-ghost" style={{marginTop:20,width:"100%",textAlign:"center"}}>CLOSE</button>
+    </div>
+  </div>;
+}
+
+/* == TEACHER PANEL == */
+function TeacherPanel({visible,onToggle,onPause,onResume,onSkip,onShowHint,isPaused,currentQuestion}){
+  if(!visible) return <button onClick={onToggle} className="btn3d-ghost" style={{position:"fixed",bottom:12,left:12,zIndex:999,fontSize:13,padding:"8px 12px"}} title="Teacher Panel">{"\ud83c\udf93"}</button>;
+  return <div className="panel3d" style={{position:"fixed",bottom:12,left:12,zIndex:999,padding:16,minWidth:200,animation:"fadeInScale 0.2s ease-out"}}>
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
+      <span style={{...orb,fontSize:11,color:"#f5c518"}}>{"\ud83c\udf93"} TEACHER</span>
+      <button onClick={onToggle} style={{background:"none",border:"none",color:"#8892b0",cursor:"pointer",fontSize:14}}>{"\u2715"}</button>
+    </div>
+    <div style={{display:"flex",flexDirection:"column",gap:8}}>
+      <button onClick={isPaused?onResume:onPause} className="btn3d-ghost" style={{textAlign:"center",fontSize:10,padding:"8px",color:isPaused?"#4caf50":"#ffb74d"}}>{isPaused?"\u25b6 Resume Timer":"\u23f8 Pause Timer"}</button>
+      <button onClick={onSkip} className="btn3d-ghost" style={{textAlign:"center",fontSize:10,padding:"8px",color:"#4fc3f7"}}>{"\u23ed"} Skip Question</button>
+      <button onClick={onShowHint} className="btn3d-ghost" style={{textAlign:"center",fontSize:10,padding:"8px",color:"#ce93d8"}}>{"\ud83d\udca1"} Show Correct Answer</button>
+    </div>
+    {currentQuestion&&<div style={{marginTop:10,fontSize:10,color:"#8892b060",borderTop:"1px solid #4fc3f715",paddingTop:8}}>
+      Answer: <span style={{color:"#8892b0"}}>{currentQuestion.type==="multiple_choice"?currentQuestion.options[currentQuestion.correct]:currentQuestion.correct}</span>
+    </div>}
+  </div>;
+}
+
+/* == MC QUESTION == */
+function MCQuestion({question,onAnswer,eliminated,sfx,hideCorrect}){
+  const [sel,setSel]=useState(null);const [confirmed,setConfirmed]=useState(false);
+  const L=["A","B","C","D"];
+  const confirm=()=>{sfx.finalAnswer();setConfirmed(true);setTimeout(()=>onAnswer(sel),800);};
+  return <div>
+    <p style={{fontSize:19,lineHeight:1.7,color:"#e8eaf6",marginBottom:22}}>{question.question}</p>
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+      {question.options.map((opt,i)=>{const el=eliminated.includes(i);const s=sel===i;const right=!hideCorrect&&confirmed&&i===question.correct;const wrong=confirmed&&s&&i!==question.correct;
+      return <button key={i} className={"btn3d-answer"+(right?" correct":"")+(wrong?" wrong":"")+(s&&!confirmed?" selected":"")+(el?" eliminated":"")} onClick={()=>{if(!confirmed&&!el){sfx.buttonClick();setSel(i);}}} onMouseEnter={()=>!confirmed&&!el&&sfx.buttonHover()} style={{cursor:confirmed||el?"default":"pointer"}}><span style={{...orb,color:"#f5c518",marginRight:10,fontSize:14,textShadow:"0 0 8px #f5c51840"}}>{L[i]}</span>{opt}</button>})}
+    </div>
+    {sel!==null&&!confirmed&&<div style={{textAlign:"center",marginTop:14}}><button onClick={confirm} onMouseEnter={()=>sfx.buttonHover()} className="btn3d-gold" style={{fontSize:15,padding:"12px 36px"}}>FINAL ANSWER</button></div>}
+  </div>;
+}
+
+/* == TYPED QUESTION == */
+function TypedQuestion({question,onAnswer,lifeline,sfx}){
+  const [input,setInput]=useState("");const [submitted,setSubmitted]=useState(false);
+  const ref=useRef(null);useEffect(()=>{ref.current?.focus();},[]);
+  const submit=()=>{if(!input.trim()) return;sfx.finalAnswer();setSubmitted(true);setTimeout(()=>onAnswer(input.trim()),800);};
+  const tc=TYPE_COLORS[question.type]||"#4fc3f7";
+  const renderGap=(text,fb)=>text?.split("_____").map((p,i,a)=><span key={i}>{p}{i<a.length-1&&<span style={{display:"inline-block",minWidth:100,borderBottom:"3px solid "+tc,margin:"0 4px",textAlign:"center",color:tc,fontWeight:600}}>{submitted?input:fb||"?"}</span>}</span>);
+  const typeLabel={open_cloze:"Fill the gap",word_formation:"Word Formation",error_correction:"Find & Correct the Error",key_word_transformation:"Key Word Transformation"}[question.type];
+  return <div>
+    <p style={{fontSize:13,textTransform:"uppercase",color:tc,...orb,letterSpacing:2,marginBottom:12}}>{typeLabel}</p>
+    {question.type==="word_formation"&&<div style={{display:"inline-block",background:tc+"20",border:"1px solid "+tc+"50",borderRadius:6,padding:"8px 18px",marginBottom:14,fontFamily:"'JetBrains Mono'",fontSize:19,color:tc,fontWeight:600,letterSpacing:2}}>{question.base_word}</div>}
+    {question.type==="key_word_transformation"&&<><div style={{background:"#1a237e20",borderLeft:"3px solid #8892b0",padding:"14px 20px",marginBottom:14,borderRadius:"0 6px 6px 0"}}><p style={{fontSize:17,color:"#8892b0",lineHeight:1.6,margin:0}}>{question.original}</p></div><div style={{display:"inline-block",background:tc+"20",border:"1px solid "+tc+"50",borderRadius:6,padding:"8px 18px",marginBottom:14,fontFamily:"'JetBrains Mono'",fontSize:18,color:tc,fontWeight:600,letterSpacing:2}}>{question.keyword}</div></>}
+    {question.type==="error_correction"?<><div style={{background:"#1a237e30",border:"1px solid #ef535040",borderRadius:8,padding:20,marginBottom:14,fontSize:18,lineHeight:1.8,color:"#e8eaf6"}}><span style={{color:"#ef5350",fontSize:12,...orb,marginRight:8}}>{"\u2717"}</span>{question.sentence}</div><p style={{fontSize:15,color:"#8892b0",marginBottom:4}}>Type the corrected sentence (or the corrected part):</p></>:<p style={{fontSize:18,lineHeight:1.8,color:"#e8eaf6"}}>{renderGap(question.context||question.template,question.type==="key_word_transformation"?"...":"?")}</p>}
+    {lifeline==="firstLetter"&&question.correct&&<p style={{marginTop:8,fontSize:15,color:"#f5c518",...orb}}>{"\ud83d\udca1"} First letter: <strong>{question.correct[0].toUpperCase()}</strong></p>}
+    {lifeline==="showLength"&&question.correct&&<p style={{marginTop:8,fontSize:15,color:"#f5c518",...orb}}>{"\ud83d\udca1"} {question.correct.length} chars, {question.correct.split(" ").length} word{question.correct.split(" ").length>1?"s":""}</p>}
+    <div style={{marginTop:18,display:"flex",gap:10}}>
+      <input ref={ref} className="input3d" value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&submit()} disabled={submitted} placeholder="Type your answer..." style={{flex:1}}/>
+      {!submitted&&<button onClick={submit} onMouseEnter={()=>sfx.buttonHover()} className="btn3d-gold" style={{fontSize:14,padding:"14px 24px"}}>LOCK IN</button>}
+    </div>
+  </div>;
+}
+
+/* == MODALS == */
+function SourceTextModal({text,onClose}){
+  return <div style={{position:"fixed",inset:0,background:"#0a0e27ee",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:20}} onClick={onClose}>
+    <div onClick={e=>e.stopPropagation()} className="panel3d" style={{padding:28,maxWidth:650,maxHeight:"70vh",overflowY:"auto",animation:"fadeInScale 0.3s ease-out"}}>
+      <h3 style={{...orb,color:"#f5c518",fontSize:14,marginBottom:14,letterSpacing:2}}>{"\ud83d\udcd6"} SOURCE TEXT</h3>
+      <p style={{color:"#b0bec5",fontSize:15,lineHeight:1.9}}>{text}</p>
+      <button onClick={onClose} className="btn3d-ghost" style={{marginTop:16,width:"100%",textAlign:"center"}}>CLOSE</button>
+    </div></div>;
+}
+
+function HelpModal({onClose}){
+  const rows=[
+    ["Levels 1–3","Multiple Choice","30 sec","Choose one of four options, then press FINAL ANSWER."],
+    ["Levels 4–5","Open Cloze","45 sec","Type the missing word or short phrase in the five-underscore gap."],
+    ["Levels 6–8","Word Formation","50 sec","Transform the displayed base word so it fits the sentence correctly."],
+    ["Levels 9–10","Error Correction","60 sec","Correct the faulty sentence. The game can accept a full corrected sentence or an approved corrected fragment."],
+    ["Levels 11–15","Key Word Transformation","80 sec","Rewrite the sentence to keep the meaning while using the given keyword as required by the task."]
+  ];
+  const Section=({title,children})=><div style={{marginTop:18}}><h4 style={{...orb,color:"#4fc3f7",fontSize:11,letterSpacing:1.5,marginBottom:8}}>{title}</h4><div style={{color:"#b0bec5",fontSize:13,lineHeight:1.75}}>{children}</div></div>;
+  return <div style={{position:"fixed",inset:0,background:"#0a0e27ee",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:18}} onClick={onClose}>
+    <div onClick={e=>e.stopPropagation()} className="panel3d" style={{padding:26,maxWidth:720,maxHeight:"86vh",overflowY:"auto",overscrollBehavior:"contain",width:"100%",animation:"fadeInScale 0.3s ease-out"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,marginBottom:8}}>
+        <h3 style={{...orb,color:"#f5c518",fontSize:17,margin:0}}>HELP · WORD MILLIONAIRE</h3>
+        <button onClick={onClose} className="btn3d-ghost" style={{fontSize:10,padding:"7px 12px",flexShrink:0}}>CLOSE</button>
+      </div>
+      <p style={{color:"#b0bec5",fontSize:13,lineHeight:1.8,marginTop:12}}>Word Millionaire is a 15-level English challenge built around one source text. The question types become progressively more productive and demanding as you climb the money ladder, from recognition tasks to Cambridge-style sentence transformations.</p>
+
+      <Section title="GETTING STARTED">
+        <p><strong style={{color:"#e8eaf6"}}>PLAY DEMO</strong> loads the built-in sample game. <strong style={{color:"#e8eaf6"}}>UPLOAD JSON</strong> loads a custom 15-question game file. Choose Classic, Practice, or Teams before launching a game. Classic and Teams ask for player/team names; Practice goes directly to the game introduction.</p>
+      </Section>
+
+      <Section title="QUESTION PROGRESSION">
+        <div style={{display:"flex",flexDirection:"column",gap:8}}>{rows.map((r,i)=>{const t=["multiple_choice","open_cloze","word_formation","error_correction","key_word_transformation"][i];return <div key={r[0]} style={{padding:"10px 12px",borderRadius:8,background:TYPE_COLORS[t]+"09",border:"1px solid "+TYPE_COLORS[t]+"25"}}><div style={{display:"flex",gap:8,alignItems:"baseline",flexWrap:"wrap"}}><strong style={{...orb,fontSize:10,color:TYPE_COLORS[t]}}>{r[0]}</strong><strong style={{color:"#e8eaf6",fontSize:13}}>{r[1]}</strong><span style={{marginLeft:"auto",...orb,fontSize:9,color:"#8892b0"}}>{r[2]}</span></div><div style={{marginTop:4}}>{r[3]}</div></div>})}</div>
+      </Section>
+
+      <Section title="GAME MODES">
+        <p><strong style={{color:"#f5c518"}}>Classic:</strong> timed questions, one shared set of four lifelines, and a wrong answer ends the run. Passing the starred checkpoints protects the latest safe-haven prize. From Level 2 onward, WALK AWAY lets you leave with the value of the last level you completed.</p>
+        <p><strong style={{color:"#81c784"}}>Practice:</strong> no timer. Wrong answers do not end the session; the game continues through all 15 questions so you can learn from the feedback.</p>
+        <p><strong style={{color:"#ce93d8"}}>Teams:</strong> two teams compete for the money value of each question. Each team has its own four lifelines. If the active team answers incorrectly or times out, the other team gets one steal attempt on the same question.</p>
+      </Section>
+
+      <Section title="ANSWERING & FEEDBACK">
+        <p>For Multiple Choice, select A–D and press <strong style={{color:"#e8eaf6"}}>FINAL ANSWER</strong>. For typed tasks, enter your answer and press <strong style={{color:"#e8eaf6"}}>LOCK IN</strong> or Enter. Once an answer is locked, it cannot be edited. Incorrect answers reveal the correct answer; Error Correction items can also show their explanation, and Open Cloze items can show the JSON hint when one is supplied.</p>
+      </Section>
+
+      <Section title="LIFELINES">
+        <p><strong style={{color:"#e8eaf6"}}>50:50 / Length:</strong> on Multiple Choice it removes two wrong options; on typed questions the same lifeline becomes Length and shows the answer's character and word count.</p>
+        <p><strong style={{color:"#e8eaf6"}}>Audience:</strong> shows a simulated poll for Multiple Choice; for typed questions it reveals a partial letter pattern.</p>
+        <p><strong style={{color:"#e8eaf6"}}>Phone:</strong> gives the correct MC option as a friend's suggestion; for typed answers it gives the first and last character plus the number of words.</p>
+        <p><strong style={{color:"#e8eaf6"}}>Source Text:</strong> opens the complete source passage supplied in the JSON. Closing the window returns you to the same question. A lifeline is consumed when used.</p>
+      </Section>
+
+      <Section title="BUTTONS & SETTINGS">
+        <p><strong style={{color:"#e8eaf6"}}>🔊 / 🔇</strong> toggles sound. <strong style={{color:"#e8eaf6"}}>SCORES</strong> opens the locally stored leaderboard. <strong style={{color:"#e8eaf6"}}>PROMPT</strong> opens the password-protected JSON-generation prompt for teachers. <strong style={{color:"#e8eaf6"}}>QUIT</strong> returns to the main menu during a game. <strong style={{color:"#e8eaf6"}}>REVIEW ANSWERS</strong> appears on the result screen; PLAY AGAIN restarts the same pack and MAIN MENU returns to the opening screen.</p>
+        <p>The small <strong style={{color:"#e8eaf6"}}>🎓 Teacher</strong> button in the lower-left corner opens classroom controls: Pause/Resume Timer, Skip Question, and Show Correct Answer. These controls are intended for the teacher or game host.</p>
+      </Section>
+
+      <Section title="MONEY LADDER & TIMER">
+        <p>The ladder contains 15 values from £100 to £1,000,000. Starred checkpoints are shown at £2,000, £64,000, and the final £1,000,000 level. Timers depend on task type: 30 / 45 / 50 / 60 / 80 seconds. The timer stops when an answer is locked and is not used in Practice mode.</p>
+      </Section>
+
+      <Section title="CUSTOM JSON REQUIREMENTS">
+        <p>A custom pack must contain exactly 15 questions in this order: 3 multiple_choice, 2 open_cloze, 3 word_formation, 2 error_correction, and 5 key_word_transformation. Question levels must be 1–15 in order. Multiple Choice uses four options and a 0-based integer <code style={{color:"#81c784"}}>correct</code> index. Typed tasks use a string <code style={{color:"#81c784"}}>correct</code> plus an <code style={{color:"#81c784"}}>accept</code> array. Open Cloze, Word Formation, and Key Word Transformation gaps must use exactly five underscores: <code style={{color:"#81c784"}}>_____</code>. Include the full <code style={{color:"#81c784"}}>source_text</code> so the Source Text lifeline works.</p>
+      </Section>
+
+      <button onClick={onClose} className="btn3d-ghost" style={{marginTop:22,width:"100%",textAlign:"center"}}>CLOSE HELP</button>
+    </div></div>;
+}
+
+
+function PromptModal({onClose,sfx}){
+  const [password,setPassword]=useState("");
+  const [unlocked,setUnlocked]=useState(false);
+  const [error,setError]=useState("");
+  const inputRef=useRef(null);
+  useEffect(()=>{setTimeout(()=>inputRef.current?.focus(),50);},[]);
+  const unlock=()=>{
+    if(password==="1964"){
+      setUnlocked(true);setError("");sfx?.buttonClick?.();
+    }else{
+      setError("Incorrect password.");setPassword("");sfx?.wrong?.();setTimeout(()=>inputRef.current?.focus(),0);
+    }
+  };
+  const copyPrompt=async()=>{
+    try{await navigator.clipboard.writeText(GENERATOR_PROMPT);sfx?.buttonClick?.();alert("Prompt copied to clipboard.");}
+    catch(e){alert("Clipboard access is not available in this browser. You can select and copy the prompt manually.");}
+  };
+  return <div style={{position:"fixed",inset:0,background:"#0a0e27ee",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:18}} onClick={onClose}>
+    <div onClick={e=>e.stopPropagation()} className="panel3d" style={{padding:26,maxWidth:760,maxHeight:"88vh",overflowY:"auto",overscrollBehavior:"contain",width:"100%",animation:"fadeInScale 0.3s ease-out"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,marginBottom:14}}>
+        <h3 style={{...orb,color:"#f5c518",fontSize:17,margin:0}}>{unlocked?"GENERATOR PROMPT":"🔒 PROMPT ACCESS"}</h3>
+        <button onClick={onClose} className="btn3d-ghost" style={{fontSize:10,padding:"7px 12px",flexShrink:0}}>CLOSE</button>
+      </div>
+      {!unlocked?<>
+        <p style={{color:"#b0bec5",fontSize:13,lineHeight:1.7,marginBottom:16}}>Enter the teacher password to view the revised Word Millionaire JSON-generation prompt.</p>
+        <input ref={inputRef} type="password" value={password} onChange={e=>{setPassword(e.target.value);setError("");}} onKeyDown={e=>e.key==="Enter"&&unlock()} className="input3d" style={{width:"100%",fontSize:16,marginBottom:10}} placeholder="Password"/>
+        {error&&<div style={{color:"#ef5350",fontSize:12,marginBottom:10}}>{error}</div>}
+        <button onClick={unlock} onMouseEnter={()=>sfx?.buttonHover?.()} className="btn3d-gold" style={{width:"100%",fontSize:13,textAlign:"center"}}>UNLOCK PROMPT</button>
+      </>:<>
+        <p style={{color:"#8892b0",fontSize:12,lineHeight:1.6,marginBottom:12}}>Use this prompt with ChatGPT to generate validated JSON packs for this app.</p>
+        <pre style={{whiteSpace:"pre-wrap",wordBreak:"break-word",margin:0,padding:18,borderRadius:10,background:"#050816cc",border:"1px solid #4fc3f725",color:"#d6deeb",fontFamily:"'JetBrains Mono',monospace",fontSize:11.5,lineHeight:1.65,maxHeight:"58vh",overflowY:"auto",boxShadow:"inset 0 3px 10px rgba(0,0,0,0.45)"}}>{GENERATOR_PROMPT}</pre>
+        <div style={{display:"flex",gap:8,marginTop:14,flexWrap:"wrap"}}>
+          <button onClick={copyPrompt} onMouseEnter={()=>sfx?.buttonHover?.()} className="btn3d-blue" style={{flex:1,minWidth:180}}>📋 COPY PROMPT</button>
+          <button onClick={onClose} className="btn3d-ghost" style={{flex:1,minWidth:140,textAlign:"center"}}>CLOSE</button>
+        </div>
+      </>}
+    </div>
+  </div>;
+}
+
+/* == REVIEW SCREEN == */
+function ReviewScreen({questions,answers,onClose,sfx,mode,teamNames}){
+  return <div style={{position:"fixed",inset:0,background:"#050816f5",zIndex:1000,display:"flex",flexDirection:"column",padding:20,overflowY:"auto"}}>
+    <div style={{maxWidth:700,margin:"0 auto",width:"100%"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
+        <h2 style={{...orb,color:"#f5c518",fontSize:18}}>{"\ud83d\udcdd"} REVIEW</h2>
+        <button onClick={onClose} className="btn3d-ghost" style={{fontSize:10}}>CLOSE</button>
+      </div>
+      {questions.map((q,i)=>{
+        const rawAns=answers[i];
+        // Normalize: could be array (team) or single object (classic/practice) or null
+        const attempts=!rawAns?[]:Array.isArray(rawAns)?rawAns:[rawAns];
+        const anyCorrect=attempts.some(a=>a?.correct);
+        const tc=TYPE_COLORS[q.type];
+        return <div key={i} style={{marginBottom:14,...card3d,background:anyCorrect?"linear-gradient(180deg,#1b5e2018,#1b5e2008)":"linear-gradient(180deg,#b71c1c18,#b71c1c08)",border:"1px solid "+(anyCorrect?"#4caf5030":"#ef535030"),padding:16,boxShadow:"0 4px 12px rgba(0,0,0,0.3),inset 0 1px 0 "+(anyCorrect?"#4caf5010":"#ef535010")}}>
+          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
+            <span style={{fontSize:16}}>{anyCorrect?"\u2705":attempts.length?"\u274c":"\u23ed"}</span>
+            <span style={{...orb,fontSize:10,color:"#8892b0"}}>Q{i+1}</span>
+            <span style={{fontSize:9,padding:"2px 8px",borderRadius:12,background:tc+"15",color:tc,...orb}}>{TYPE_LABELS[q.type]}</span>
+            <span style={{...orb,fontSize:11,color:"#f5c518",marginLeft:"auto"}}>{LEVELS[i]?.amount}</span>
+          </div>
+          <p style={{fontSize:14,color:"#e8eaf6",marginBottom:6,lineHeight:1.6}}>{q.question||q.context||q.template||q.sentence||""}</p>
+          {attempts.map((att,ai)=>{
+            if(!att) return null;
+            const teamLabel=mode==='team'&&att.team!=null?teamNames[att.team]:'';
+            const stealLabel=att.steal?' (STEAL)':'';
+            return <div key={ai} style={{fontSize:13,marginBottom:4,paddingLeft:att.steal?12:0,borderLeft:att.steal?"2px solid #ff8f0040":"none"}}>
+              <p style={{color:att.correct?"#4caf50":"#ef5350"}}>
+                {teamLabel&&<span style={{...orb,fontSize:9,color:att.team===0?"#4fc3f7":"#ce93d8",marginRight:6}}>{teamLabel}{stealLabel}:</span>}
+                {q.type==="multiple_choice"?q.options[att.given]:att.given}
+                {att.correct?" \u2705":" \u274c"}
+              </p>
+            </div>;
+          })}
+          {!anyCorrect&&<p style={{color:"#4caf50",fontSize:13}}>Correct: <strong>{q.type==="multiple_choice"?q.options[q.correct]:q.correct}</strong></p>}
+          {!anyCorrect&&(q.error_explanation||q.hint)&&<p style={{color:"#8892b0",fontStyle:"italic",marginTop:4,fontSize:12}}>{q.error_explanation||q.hint}</p>}
+        </div>;
+      })}
+    </div>
+  </div>;
+}
+
+/* == LEADERBOARD MODAL == */
+function LeaderboardModal({onClose}){
+  const lb=getLeaderboard();
+  return <div style={{position:"fixed",inset:0,background:"#0a0e27ee",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:20}} onClick={onClose}>
+    <div onClick={e=>e.stopPropagation()} className="panel3d" style={{border:"1px solid #f5c51830",padding:28,maxWidth:400,maxHeight:"80vh",overflowY:"auto",width:"100%",animation:"fadeInScale 0.3s ease-out"}}>
+      <h3 style={{...orb,color:"#f5c518",fontSize:16,marginBottom:16}}>{"\ud83c\udfc6"} LEADERBOARD</h3>
+      {lb.length===0?<p style={{color:"#8892b0",fontSize:13}}>No scores yet. Play a game!</p>:
+      <div style={{display:"flex",flexDirection:"column",gap:6}}>
+        {lb.map((e,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"8px 12px",borderRadius:8,background:i===0?"linear-gradient(180deg,#f5c51815,#f5c51808)":i<3?"linear-gradient(180deg,#4fc3f70a,#4fc3f704)":"linear-gradient(180deg,#0d134215,#0d134208)",border:"1px solid "+(i===0?"#f5c51825":i<3?"#4fc3f715":"#ffffff06"),boxShadow:"0 2px 6px rgba(0,0,0,0.2),inset 0 1px 0 "+(i===0?"#f5c51810":"#ffffff04")}}>
+          <span style={{...orb,fontSize:14,color:i===0?"#f5c518":i<3?"#4fc3f7":"#8892b0",minWidth:20}}>{i+1}</span>
+          <span style={{flex:1,fontSize:13,color:"#e8eaf6"}}>{e.name}</span>
+          <span style={{...orb,fontSize:12,color:e.won?"#f5c518":"#8892b0"}}>{e.prizeLabel}</span>
+          <span style={{fontSize:10,color:"#8892b050"}}>{e.mode==='team'?'\ud83d\udc65':e.mode==='practice'?'\ud83c\udfaf':''}</span>
+        </div>)}
+      </div>}
+      <button onClick={onClose} className="btn3d-ghost" style={{marginTop:16,width:"100%",textAlign:"center"}}>CLOSE</button>
+    </div></div>;
+}
+
+/* == RESULT SCREEN == */
+function ResultScreen({level,gameData,onRestart,onMenu,sfx,onReview,playerName,mode,walkedAway,teamNames,teamScores}){
+  const won=mode!=='team'&&level>=LEVELS.length;
+  const prize=won?LEVELS[LEVELS.length-1]:walkedAway?LEVELS[Math.max(0,level-1)]:getSafeHavenPrize(level);
+  const teamWinner=mode==='team'?(teamScores[0]>teamScores[1]?0:teamScores[1]>teamScores[0]?1:-1):-1;
+  useEffect(()=>{if(won||(mode==='team'&&teamWinner>=0)) sfx.millionaire(); else sfx.walkAway();},[won,sfx]);
+  useEffect(()=>{if(playerName&&mode!=='team'){saveToLeaderboard({name:playerName,prize:prize.val,prizeLabel:prize.amount,level:Math.min(level,LEVELS.length),won,mode});}
+    if(mode==='team'&&teamWinner>=0){saveToLeaderboard({name:teamNames[teamWinner],prize:teamScores[teamWinner],prizeLabel:"\u00a3"+teamScores[teamWinner].toLocaleString(),level:LEVELS.length,won:true,mode:'team'});}
+  },[]);
+  return <div style={{textAlign:"center",padding:"40px 20px",animation:"fadeIn 0.8s ease-out"}}>
+    {mode==='team'?<>
+      <div style={{fontSize:56,marginBottom:8,animation:"float 3s ease-in-out infinite"}}>{teamWinner===-1?"\ud83e\udd1d":"\ud83c\udfc6"}</div>
+      <h2 style={{...orb,fontSize:28,marginBottom:8,background:"linear-gradient(135deg,#f5c518,#ff8f00,#f5c518)",backgroundSize:"200% auto",animation:"shimmer 2s linear infinite",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>{teamWinner===-1?"IT'S A TIE!":teamNames[teamWinner]+" WINS!"}</h2>
+      <div style={{display:"flex",justifyContent:"center",gap:24,margin:"20px 0"}}>
+        <div style={{textAlign:"center"}}>
+          <p style={{...orb,fontSize:12,color:teamWinner===0?"#f5c518":"#4fc3f7",marginBottom:4}}>{teamNames[0]}</p>
+          <p style={{...orb,fontSize:28,color:teamWinner===0?"#f5c518":"#8892b0",fontWeight:900}}>{"\u00a3"+teamScores[0].toLocaleString()}</p>
+        </div>
+        <div style={{width:1,background:"#4fc3f720",alignSelf:"stretch"}}/>
+        <div style={{textAlign:"center"}}>
+          <p style={{...orb,fontSize:12,color:teamWinner===1?"#f5c518":"#ce93d8",marginBottom:4}}>{teamNames[1]}</p>
+          <p style={{...orb,fontSize:28,color:teamWinner===1?"#f5c518":"#8892b0",fontWeight:900}}>{"\u00a3"+teamScores[1].toLocaleString()}</p>
+        </div>
+      </div>
+    </>:<>
+      <div style={{fontSize:56,marginBottom:8,animation:"float 3s ease-in-out infinite"}}>{won?"\ud83d\udc51":walkedAway?"\ud83d\udcb0":level>=10?"\ud83c\udf93":level>=5?"\ud83d\udcda":"\ud83d\udcdd"}</div>
+      <h2 style={{...orb,fontSize:won?32:24,marginBottom:8,...(won?{background:"linear-gradient(135deg,#f5c518,#ff8f00,#f5c518)",backgroundSize:"200% auto",animation:"shimmer 2s linear infinite",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}:{color:walkedAway?"#ffb74d":"#4fc3f7"})}}>{won?"WORD MILLIONAIRE!":walkedAway?"WALKED AWAY":"GAME OVER"}</h2>
+      {playerName&&<p style={{color:"#8892b0",fontSize:13,marginBottom:4}}>{playerName}</p>}
+      <p style={{color:"#8892b0",fontSize:15,marginBottom:4}}>Reached level {Math.min(level+1,LEVELS.length)} of {LEVELS.length}</p>
+      <p style={{...orb,fontSize:36,color:"#f5c518",margin:"16px 0",fontWeight:900,animation:"countUp 0.6s ease-out"}}>{prize.amount}</p>
+      {walkedAway&&<p style={{color:"#81c784",fontSize:13,marginBottom:16}}>Smart move! You kept your winnings.</p>}
+    </>}
+    <div style={{display:"flex",gap:10,justifyContent:"center",marginTop:20,flexWrap:"wrap"}}>
+      <button onClick={()=>{sfx.buttonClick();onReview();}} onMouseEnter={()=>sfx.buttonHover()} className="btn3d-blue" style={{fontSize:12}}>{"\ud83d\udcdd"} REVIEW ANSWERS</button>
+      <button onClick={()=>{sfx.buttonClick();onRestart();}} onMouseEnter={()=>sfx.buttonHover()} className="btn3d-gold" style={{fontSize:13}}>PLAY AGAIN</button>
+      <button onClick={()=>{sfx.buttonClick();onMenu();}} onMouseEnter={()=>sfx.buttonHover()} className="btn3d-ghost">MAIN MENU</button>
+    </div>
+  </div>;
+}
+
+/* ══════════════════════════════════════
+   MAIN APP
+   ══════════════════════════════════════ */
+function WordMillionaire(){
+  const sfx=useMemo(()=>new SoundEngine(),[]);
+  const vfx=visualEngine;
+  const [screen,setScreen]=useState("menu"); // menu|setup|intro|playing|result
+  const [gameData,setGameData]=useState(null);
+  const [currentLevel,setCurrentLevel]=useState(0);
+  const [lifelines,setLifelines]=useState({fifty:false,audience:false,phone:false,context:false});
+  const [teamLifelines,setTeamLifelines]=useState([{fifty:false,audience:false,phone:false,context:false},{fifty:false,audience:false,phone:false,context:false}]);
+  const [activeLifeline,setActiveLifeline]=useState(null);
+  const [showSource,setShowSource]=useState(false);
+  const [showAudiencePoll,setShowAudiencePoll]=useState(false);
+  const [showPhoneAFriend,setShowPhoneAFriend]=useState(false);
+  const [showHelp,setShowHelp]=useState(false);
+  const [showPrompt,setShowPrompt]=useState(false);
+  const [showLeaderboard,setShowLeaderboard]=useState(false);
+  const [showReview,setShowReview]=useState(false);
+  const [timer,setTimer]=useState(0);
+  const [maxTime,setMaxTime]=useState(30);
+  const [feedback,setFeedback]=useState(null);
+  const [eliminated,setEliminated]=useState([]);
+  const [questionKey,setQuestionKey]=useState(0);
+  const [soundOn,setSoundOn]=useState(true);
+  const [mode,setMode]=useState("classic"); // classic|practice|team
+  const [playerName,setPlayerName]=useState("");
+  const [teamNames,setTeamNames]=useState(["Team A","Team B"]);
+  const [currentTeam,setCurrentTeam]=useState(0);
+  const [teamScores,setTeamScores]=useState([0,0]);
+  const [answers,setAnswers]=useState([]); // {given, correct} per question
+  const [isPaused,setIsPaused]=useState(false);
+  const [showTeacherPanel,setShowTeacherPanel]=useState(false);
+  const [walkedAway,setWalkedAway]=useState(false);
+  const [isStealAttempt,setIsStealAttempt]=useState(false);
+  const [waitingForNext,setWaitingForNext]=useState(false); // team mode: other team stealing
+  const [pendingData,setPendingData]=useState(null); // data waiting for setup
+  const timerRef=useRef(null);
+  const fileInputRef=useRef(null);
+  const pausedTimeRef=useRef(0);
+
+  const currentQuestion=gameData?.questions?.[currentLevel]||null;
+  useEffect(()=>{sfx.setMuted(!soundOn);},[soundOn,sfx]);
+
+  const startTimer=useCallback((secs,level=0,preserveMax=false)=>{
+    if(mode==='practice') return; // no timer in practice
+    setTimer(secs);if(!preserveMax)setMaxTime(secs);setIsPaused(false);
+    if(timerRef.current) clearInterval(timerRef.current);
+    sfx.setIntensity(level);sfx.startTick();
+    timerRef.current=setInterval(()=>{
+      setTimer(prev=>{
+        if(prev<=11&&prev>10) sfx.timeWarning();
+        if(prev===11){sfx.stopTick();sfx.startFastTick();}
+        if(prev<=1){clearInterval(timerRef.current);sfx.stopTick();return 0;}
+        return prev-1;
+      });
+    },1000);
+  },[sfx,mode]);
+
+  const stopTimer=useCallback(()=>{if(timerRef.current) clearInterval(timerRef.current);sfx.stopTick();},[sfx]);
+  const pauseTimer=useCallback(()=>{if(timerRef.current){clearInterval(timerRef.current);sfx.stopTick();setIsPaused(true);pausedTimeRef.current=timer;}},[sfx,timer]);
+  const resumeTimer=useCallback(()=>{if(isPaused){setIsPaused(false);startTimer(pausedTimeRef.current,currentLevel,true);}},[isPaused,currentLevel,startTimer]);
+  useEffect(()=>()=>{if(timerRef.current) clearInterval(timerRef.current);sfx.stopTick();},[sfx]);
+
+  const launchGame=useCallback(data=>{
+    if(mode==='classic'){
+      // Go to setup for name entry
+      setPendingData(data);setScreen("setup");
+    } else if(mode==='team'){
+      setPendingData(data);setScreen("setup");
+    } else {
+      // Practice: skip setup
+      setGameData(data);setCurrentLevel(0);
+      setLifelines({fifty:false,audience:false,phone:false,context:false});
+      setTeamLifelines([{fifty:false,audience:false,phone:false,context:false},{fifty:false,audience:false,phone:false,context:false}]);
+      setActiveLifeline(null);setFeedback(null);setEliminated([]);setQuestionKey(0);
+      setAnswers(new Array(data.questions.length).fill(null));
+      setWalkedAway(false);setIsStealAttempt(false);setWaitingForNext(false);setScreen("intro");vfx.setState('intro');
+    }
+  },[mode]);
+
+  const startFromSetup=useCallback(()=>{
+    const data=pendingData;
+    setGameData(data);setCurrentLevel(0);
+    setLifelines({fifty:false,audience:false,phone:false,context:false});
+    setTeamLifelines([{fifty:false,audience:false,phone:false,context:false},{fifty:false,audience:false,phone:false,context:false}]);
+    setActiveLifeline(null);setFeedback(null);setEliminated([]);setQuestionKey(0);
+    setAnswers(new Array(data.questions.length).fill(null));
+    setWalkedAway(false);setIsStealAttempt(false);setWaitingForNext(false);setCurrentTeam(0);setTeamScores([0,0]);
+    setScreen("intro");vfx.setState('intro');
+  },[pendingData]);
+
+  const startPlaying=useCallback(()=>{
+    setScreen("playing");sfx.questionReveal();vfx.setState('playing',{level:0});
+    startTimer(TIME_BY_TYPE[gameData?.questions?.[0]?.type]||45,0);
+  },[gameData,startTimer,sfx]);
+
+  const handleFileUpload=e=>{
+    const f=e.target.files?.[0];if(!f) return;
+    const r=new FileReader();
+    r.onload=ev=>{try{const d=JSON.parse(ev.target.result);const v=validateGameData(d);if(!v.ok){alert("Invalid Word Millionaire JSON: "+v.message);return;}sfx.buttonClick();launchGame(d);}catch(err){alert("JSON parse error: "+err.message);}};
+    r.readAsText(f);e.target.value="";
+  };
+
+  /* Advance to next question (shared helper) */
+  const advanceToNext=useCallback((fromLevel)=>{
+    const nl=fromLevel+1;
+    if(nl>=LEVELS.length){setCurrentLevel(nl);setScreen("result");vfx.setState('result');return;}
+    setCurrentLevel(nl);setFeedback(null);setActiveLifeline(null);setEliminated([]);setQuestionKey(p=>p+1);
+    setIsStealAttempt(false);
+    // In team mode, normal turns alternate. After a steal attempt, currentTeam is already
+    // the stealing team, so keep that team for the next new question instead of switching twice.
+    if(mode==='team'&&!isStealAttempt) setCurrentTeam(t=>1-t);
+    sfx.questionReveal();vfx.setState('playing',{level:nl});
+    startTimer(TIME_BY_TYPE[gameData.questions[nl]?.type]||45,nl);
+  },[gameData,startTimer,sfx,mode,isStealAttempt]);
+
+  const handleAnswer=useCallback((answer)=>{
+    stopTimer();const q=currentQuestion;const correct=checkAnswer(answer,q);
+    if(correct){sfx.correct();vfx.setState('correct');}else{sfx.wrong();vfx.setState('wrong');}
+
+    // Record answer
+    const answerEntry={given:answer,correct,team:mode==='team'?currentTeam:null,steal:isStealAttempt};
+    setAnswers(prev=>{const n=[...prev];
+      if(!n[currentLevel]) n[currentLevel]=[];
+      if(!Array.isArray(n[currentLevel])) n[currentLevel]=[n[currentLevel]];
+      n[currentLevel].push(answerEntry);return n;});
+
+    // Team scoring
+    if(mode==='team'&&correct){setTeamScores(prev=>{const n=[...prev];n[currentTeam]+=LEVELS[currentLevel].val;return n;});}
+
+    setFeedback({correct,explanation:q.error_explanation||q.hint||null,correctAnswer:q.type==="multiple_choice"?q.options[q.correct]:q.correct,
+      isSteal:isStealAttempt,stealTeam:mode==='team'?teamNames[currentTeam]:null,
+      stealPending:mode==='team'&&!correct&&!isStealAttempt});
+
+    const delay=correct?2200:3200;
+
+    if(mode==='team'){
+      // TEAM MODE LOGIC
+      setTimeout(()=>{
+        if(correct){
+          // Correct: show answer, wait for NEXT
+          if(LEVELS[currentLevel]?.safe) sfx.safeHaven(); else sfx.levelUp();
+          setWaitingForNext(true);
+        } else if(!isStealAttempt){
+          // Wrong on first attempt: give other team a chance to STEAL
+          setFeedback(null);setActiveLifeline(null);setEliminated([]);setQuestionKey(p=>p+1);
+          setIsStealAttempt(true);
+          setCurrentTeam(t=>1-t); // switch to other team
+          sfx.questionReveal();
+          startTimer(TIME_BY_TYPE[q?.type]||45,currentLevel);
+        } else {
+          // Wrong on steal attempt too: show answer, wait for NEXT
+          setFeedback(prev=>({...prev,stealPending:false}));
+          setWaitingForNext(true);
+        }
+      },delay);
+    } else if(mode==='practice'){
+      // PRACTICE: always advance
+      setTimeout(()=>advanceToNext(currentLevel),delay);
+    } else {
+      // CLASSIC: correct = advance, wrong = game over
+      setTimeout(()=>{
+        if(correct){
+          const nl=currentLevel+1;
+          if(nl>=LEVELS.length){setCurrentLevel(nl);setScreen("result");vfx.setState('millionaire');}
+          else{if(LEVELS[currentLevel]?.safe) sfx.safeHaven(); else sfx.levelUp();advanceToNext(currentLevel);}
+        } else {
+          setScreen("result");vfx.setState('result');
+        }
+      },delay);
+    }
+  },[currentLevel,currentQuestion,gameData,startTimer,stopTimer,sfx,mode,currentTeam,isStealAttempt,teamNames,advanceToNext]);
+
+  const handleTimeUp=useCallback(()=>{
+    stopTimer();sfx.wrong();vfx.setState('wrong');
+    const q=currentQuestion;
+    setAnswers(prev=>{const n=[...prev];
+      if(!n[currentLevel]) n[currentLevel]=[];
+      if(!Array.isArray(n[currentLevel])) n[currentLevel]=[n[currentLevel]];
+      n[currentLevel].push({given:"(timed out)",correct:false,team:mode==='team'?currentTeam:null,steal:isStealAttempt});return n;});
+    setFeedback({correct:false,explanation:"Time's up!",correctAnswer:q?.type==="multiple_choice"?q.options[q.correct]:q?.correct,
+      stealPending:mode==='team'&&!isStealAttempt});
+
+    if(mode==='team'){
+      setTimeout(()=>{
+        if(!isStealAttempt){
+          // Give other team a steal chance
+          setFeedback(null);setActiveLifeline(null);setEliminated([]);setQuestionKey(p=>p+1);
+          setIsStealAttempt(true);setCurrentTeam(t=>1-t);
+          sfx.questionReveal();startTimer(TIME_BY_TYPE[q?.type]||45,currentLevel);
+        } else {
+          // Both failed: show answer, wait for NEXT
+          setFeedback(prev=>({...prev,stealPending:false}));
+          setWaitingForNext(true);
+        }
+      },2800);
+    } else if(mode==='practice'){
+      setTimeout(()=>advanceToNext(currentLevel),2800);
+    } else {
+      setTimeout(()=>{setScreen("result");vfx.setState('result');},2800);
+    }
+  },[currentQuestion,stopTimer,sfx,currentLevel,mode,currentTeam,isStealAttempt,advanceToNext,startTimer]);
+
+  const handleWalkAway=useCallback(()=>{
+    stopTimer();sfx.walkAway();setWalkedAway(true);
+    setScreen("result");vfx.setState('result');
+  },[stopTimer,sfx]);
+
+  const handleSkipQuestion=useCallback(()=>{
+    stopTimer();
+    setAnswers(prev=>{const n=[...prev];n[currentLevel]={given:"(skipped)",correct:false};return n;});
+    const nl=currentLevel+1;
+    if(nl>=LEVELS.length){setCurrentLevel(nl);setScreen("result");vfx.setState('result');}
+    else{setCurrentLevel(nl);setFeedback(null);setActiveLifeline(null);setEliminated([]);setQuestionKey(p=>p+1);sfx.questionReveal();vfx.setState('playing',{level:nl});startTimer(TIME_BY_TYPE[gameData.questions[nl]?.type]||45,nl);}
+  },[currentLevel,gameData,startTimer,stopTimer,sfx]);
+
+  const handleShowHint=useCallback(()=>{
+    if(!currentQuestion) return;
+    const ans=currentQuestion.type==="multiple_choice"?currentQuestion.options[currentQuestion.correct]:currentQuestion.correct;
+    alert("Correct answer: "+ans);
+  },[currentQuestion]);
+
+  const handleLifeline=useCallback(id=>{
+    const ll=mode==='team'?teamLifelines[currentTeam]:lifelines;
+    if(ll[id]) return;
+    if(mode==='team'){
+      setTeamLifelines(prev=>{const n=[...prev];n[currentTeam]={...n[currentTeam],[id]:true};return n;});
+    } else {
+      setLifelines(p=>({...p,[id]:true}));
+    }
+    if(id==="context"){setShowSource(true);return;}
+    if(id==="audience"){setShowAudiencePoll(true);return;}
+    if(id==="phone"){setShowPhoneAFriend(true);return;}
+    if(id==="fifty"&&currentQuestion?.type==="multiple_choice"){
+      const c=currentQuestion.correct;const w=currentQuestion.options.map((_,i)=>i).filter(i=>i!==c);
+      setEliminated(w.sort(()=>Math.random()-0.5).slice(0,2));
+    } else if(id==="fifty"){
+      setActiveLifeline("showLength");
+    }
+  },[lifelines,teamLifelines,currentTeam,currentQuestion,mode]);
+
+  const goToMenu=useCallback(()=>{setScreen("menu");vfx.setState('menu');},[]);
+
+  const SoundBtn=()=><button onClick={()=>setSoundOn(p=>!p)} style={{position:"fixed",top:56,right:12,zIndex:999,background:"linear-gradient(180deg,#0d133af0,#0a0e27f0)",border:"1px solid #4fc3f725",borderRadius:8,padding:"6px 10px",cursor:"pointer",color:soundOn?"#f5c518":"#8892b050",...orb,fontSize:14,boxShadow:"0 3px 0 #05081680,0 4px 10px rgba(0,0,0,0.4),inset 0 1px 0 #ffffff08"}} title={soundOn?"Mute":"Unmute"}>{soundOn?"\ud83d\udd0a":"\ud83d\udd07"}</button>;
+
+  useEffect(()=>{vfx.setState('menu');},[]);
+
+  /* === MENU === */
+  if(screen==="menu") return <div style={{...bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:24,position:"relative",overflow:"hidden"}}>
+    <SoundBtn/>
+    <Diamond3D size={64} style={{marginBottom:16,animation:"float 3s ease-in-out infinite"}}/>
+    <h1 style={{...orb,fontWeight:900,fontSize:28,textAlign:"center",marginBottom:4,background:"linear-gradient(135deg,#f5c518,#ff8f00,#f5c518)",backgroundSize:"200% auto",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",animation:"shimmer 3s linear infinite",textShadow:"none",filter:"drop-shadow(0 2px 4px rgba(245,197,24,0.3))"}}>WORD MILLIONAIRE</h1>
+    <p style={{color:"#8892b0",fontSize:13,textAlign:"center",marginBottom:20,maxWidth:380,lineHeight:1.6}}>15 levels of escalating challenge {"\u2014"} from multiple choice to Cambridge-style transformations.</p>
+
+    {/* Mode selector */}
+    <div style={{display:"flex",gap:8,marginBottom:24}}>
+      {[["classic","\ud83c\udfc6","Classic"],["practice","\ud83c\udfaf","Practice"],["team","\ud83d\udc65","Teams"]].map(([m,icon,label])=>
+        <button key={m} onClick={()=>{sfx.init();sfx.buttonClick();setMode(m);}} onMouseEnter={()=>{sfx.init();sfx.buttonHover();}}
+          style={{...orb,fontSize:10,padding:"10px 18px",borderRadius:10,cursor:"pointer",transition:"all 0.15s",
+            background:mode===m?"linear-gradient(180deg,#f5c51825,#ff8f0015,#f5c51808)":"linear-gradient(180deg,#0d134230,#0d134215)",
+            border:"1px solid "+(mode===m?"#f5c51860":"#4fc3f720"),
+            color:mode===m?"#f5c518":"#8892b0",
+            boxShadow:mode===m?"0 3px 0 #b8860b30,0 4px 12px rgba(0,0,0,0.3),inset 0 1px 0 #f5c51815":"0 2px 0 #05081640,0 3px 8px rgba(0,0,0,0.2),inset 0 1px 0 #ffffff06",
+            transform:mode===m?"translateY(-1px)":"translateY(0)"
+          }}><span style={{fontSize:18,display:"block",filter:mode===m?"drop-shadow(0 0 6px #f5c51860)":"none"}}>{icon}</span>{label}</button>
+      )}
+    </div>
+
+    <div style={{display:"flex",flexDirection:"column",gap:10,width:"100%",maxWidth:320}}>
+      <button onClick={()=>{sfx.init();sfx.buttonClick();launchGame(DEMO_DATA);}} onMouseEnter={()=>{sfx.init();sfx.buttonHover();}} className="btn3d-gold" style={{fontSize:14,animation:"glow 2s ease-in-out infinite"}}>{"\u25b6"} PLAY DEMO</button>
+      <button onClick={()=>{sfx.init();sfx.buttonClick();fileInputRef.current?.click();}} onMouseEnter={()=>{sfx.init();sfx.buttonHover();}} className="btn3d-blue">{"\ud83d\udcc1"} UPLOAD JSON</button>
+      <input ref={fileInputRef} type="file" accept=".json" style={{display:"none"}} onChange={handleFileUpload}/>
+      <div style={{display:"flex",gap:8}}>
+        <button onClick={()=>{sfx.init();sfx.buttonClick();setShowLeaderboard(true);}} onMouseEnter={()=>{sfx.init();sfx.buttonHover();}} className="btn3d-ghost" style={{flex:1}}>{"\ud83c\udfc6"} SCORES</button>
+        <button onClick={()=>{sfx.init();sfx.buttonClick();setShowHelp(true);}} onMouseEnter={()=>{sfx.init();sfx.buttonHover();}} className="btn3d-ghost" style={{flex:1}}>❓ HELP</button>
+      </div>
+      <button onClick={()=>{sfx.init();sfx.buttonClick();setShowPrompt(true);}} onMouseEnter={()=>{sfx.init();sfx.buttonHover();}} className="btn3d-ghost" style={{width:"100%"}}>🔐 PROMPT</button>
+    </div>
+    <div style={{marginTop:24,display:"flex",gap:6,flexWrap:"wrap",justifyContent:"center"}}>
+      {Object.entries(TYPE_LABELS).map(([k,v])=><span key={k} style={{fontSize:9,padding:"4px 10px",borderRadius:16,background:"linear-gradient(180deg,"+TYPE_COLORS[k]+"18,"+TYPE_COLORS[k]+"08)",border:"1px solid "+TYPE_COLORS[k]+"30",color:TYPE_COLORS[k],boxShadow:"0 2px 4px rgba(0,0,0,0.2),inset 0 1px 0 "+TYPE_COLORS[k]+"15"}}>{v}</span>)}
+    </div>
+    {showHelp&&<HelpModal onClose={()=>setShowHelp(false)}/>}
+    {showPrompt&&<PromptModal onClose={()=>setShowPrompt(false)} sfx={sfx}/>}
+    {showLeaderboard&&<LeaderboardModal onClose={()=>setShowLeaderboard(false)}/>}
+  </div>;
+
+  /* === SETUP (name entry) === */
+  if(screen==="setup") return <div style={{...bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:24}}>
+    <SoundBtn/>
+    <div className="panel3d" style={{maxWidth:380,width:"100%",animation:"fadeIn 0.5s ease-out",padding:28}}>
+      <h2 style={{...orb,color:"#f5c518",fontSize:18,marginBottom:20,textAlign:"center",textShadow:"0 0 15px #f5c51830"}}>{mode==='team'?'\ud83d\udc65 Team Setup':'\ud83c\udfc6 Player Setup'}</h2>
+      {mode==='team'?<>
+        <label style={{...orb,fontSize:10,color:"#8892b0",marginBottom:4,display:"block"}}>TEAM 1 NAME</label>
+        <input value={teamNames[0]} onChange={e=>setTeamNames([e.target.value,teamNames[1]])} className="input3d" style={{width:"100%",fontSize:14,marginBottom:12}} placeholder="Team A"/>
+        <label style={{...orb,fontSize:10,color:"#8892b0",marginBottom:4,display:"block"}}>TEAM 2 NAME</label>
+        <input value={teamNames[1]} onChange={e=>setTeamNames([teamNames[0],e.target.value])} className="input3d" style={{width:"100%",fontSize:14,marginBottom:16,borderColor:"#ce93d840"}} placeholder="Team B"/>
+      </>:<>
+        <label style={{...orb,fontSize:10,color:"#8892b0",marginBottom:4,display:"block"}}>YOUR NAME</label>
+        <input value={playerName} onChange={e=>setPlayerName(e.target.value)} onKeyDown={e=>e.key==="Enter"&&playerName.trim()&&startFromSetup()} autoFocus className="input3d" style={{width:"100%",fontSize:15,marginBottom:16}} placeholder="Enter your name..."/>
+      </>}
+      <button onClick={()=>{sfx.buttonClick();if(mode==='team'){setPlayerName(teamNames.join(' vs '));}else if(!playerName.trim()){setPlayerName('Player');}startFromSetup();}} onMouseEnter={()=>sfx.buttonHover()} className="btn3d-gold" style={{width:"100%",fontSize:14,textAlign:"center"}}>START GAME</button>
+      <button onClick={()=>{sfx.buttonClick();setScreen("menu");}} className="btn3d-ghost" style={{width:"100%",marginTop:8,textAlign:"center"}}>BACK</button>
+    </div>
+  </div>;
+
+  /* === INTRO === */
+  if(screen==="intro") return <div style={{...bg,background:"transparent"}}><SoundBtn/><IntroScreen gameData={gameData} onStart={startPlaying} sfx={sfx} mode={mode} teamNames={teamNames}/></div>;
+
+  /* === RESULT === */
+  if(screen==="result") return <div style={{...bg,display:"flex",alignItems:"center",justifyContent:"center"}}>
+    <SoundBtn/>
+    {mode==='team'&&<div className="panel3d" style={{position:"fixed",top:60,left:"50%",transform:"translateX(-50)",zIndex:10,...orb,fontSize:13,color:"#e8eaf6",padding:"10px 24px",border:"1px solid #ce93d830"}}>
+      <span style={{color:"#4fc3f7"}}>{teamNames[0]}: {"\u00a3"+teamScores[0].toLocaleString()}</span>
+      <span style={{margin:"0 12px",color:"#8892b050"}}>|</span>
+      <span style={{color:"#ce93d8"}}>{teamNames[1]}: {"\u00a3"+teamScores[1].toLocaleString()}</span>
+    </div>}
+    <ResultScreen level={currentLevel} gameData={gameData}
+      onRestart={()=>launchGame(gameData)} onMenu={goToMenu} sfx={sfx}
+      onReview={()=>setShowReview(true)}
+      playerName={playerName} mode={mode} walkedAway={walkedAway}
+      teamNames={teamNames} teamScores={teamScores}/>
+    {showReview&&<ReviewScreen questions={gameData.questions} answers={answers} onClose={()=>setShowReview(false)} sfx={sfx} mode={mode} teamNames={teamNames}/>}
+  </div>;
+
+  /* === PLAYING === */
+  const q=currentQuestion;const tc=TYPE_COLORS[q?.type]||"#4fc3f7";
+  return <div style={{...bg,display:"flex",flexDirection:"column"}}>
+    <SoundBtn/>
+    {/* Top bar */}
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"12px 20px",borderBottom:"1px solid #4fc3f715",flexWrap:"wrap",gap:8,background:"linear-gradient(180deg,#0d133af0,#0d133ab0)",boxShadow:"0 4px 16px rgba(0,0,0,0.3),inset 0 -1px 0 #4fc3f708"}}>
+      <div style={{display:"flex",alignItems:"center",gap:10}}>
+        <span style={{...orb,fontSize:14,color:"#f5c518",fontWeight:700}}>{"\ud83d\udc8e"} WORD MILLIONAIRE</span>
+        {mode==='team'&&<span style={{...orb,fontSize:13,padding:"4px 14px",borderRadius:12,background:isStealAttempt?"#ff8f0030":currentTeam===0?"#4fc3f720":"#ce93d820",color:isStealAttempt?"#ff8f00":currentTeam===0?"#4fc3f7":"#ce93d8",border:"1px solid "+(isStealAttempt?"#ff8f0060":currentTeam===0?"#4fc3f740":"#ce93d840"),animation:isStealAttempt?"pulse 1s infinite":"none"}}>{isStealAttempt?"\ud83d\udea8 "+teamNames[currentTeam]+" \u2014 STEAL!":teamNames[currentTeam]+"'s turn"}</span>}
+        {mode==='practice'&&<span style={{...orb,fontSize:12,padding:"4px 14px",borderRadius:12,background:"#81c78420",color:"#81c784"}}>Practice</span>}
+      </div>
+      <div style={{display:"flex",alignItems:"center",gap:12}}>
+        {mode!=='practice'&&!feedback&&<TimerBar seconds={timer} maxSeconds={maxTime} onTimeUp={handleTimeUp}/>}
+        {mode==='classic'&&currentLevel>0&&!feedback&&<button onClick={()=>{sfx.buttonClick();handleWalkAway();}} onMouseEnter={()=>sfx.buttonHover()} style={{...orb,background:"linear-gradient(180deg,#ff8f0025,#ff8f0010)",border:"1px solid #ff8f0040",borderRadius:8,padding:"5px 14px",color:"#ffb74d",fontSize:12,cursor:"pointer",boxShadow:"0 2px 0 #b8860b30,0 3px 8px rgba(0,0,0,0.3),inset 0 1px 0 #ff8f0015"}} title={"Walk away with "+LEVELS[Math.max(0,currentLevel-1)].amount}>{"\ud83d\udeb6"} WALK AWAY</button>}
+        <button onClick={()=>{stopTimer();sfx.buttonClick();goToMenu();}} onMouseEnter={()=>sfx.buttonHover()} style={{background:"linear-gradient(180deg,#ef535015,#ef535008)",border:"1px solid #ef535040",borderRadius:8,padding:"5px 14px",color:"#ef5350",fontSize:12,cursor:"pointer",...orb,boxShadow:"0 2px 0 #7f000030,0 3px 8px rgba(0,0,0,0.3),inset 0 1px 0 #ef535010"}}>QUIT</button>
+      </div>
+    </div>
+    {/* Team scores bar */}
+    {mode==='team'&&<div style={{display:"flex",justifyContent:"center",gap:24,padding:"8px 16px",borderBottom:"1px solid #4fc3f710",...orb,fontSize:14}}>
+      <span style={{color:"#4fc3f7"}}>{teamNames[0]}: {"\u00a3"+teamScores[0].toLocaleString()}</span>
+      <span style={{color:"#ce93d8"}}>{teamNames[1]}: {"\u00a3"+teamScores[1].toLocaleString()}</span>
+    </div>}
+    <div style={{flex:1,display:"flex",gap:14,padding:14,maxWidth:1000,margin:"0 auto",width:"100%"}}>
+      {/* Ladder */}
+      <div className="panel3d" style={{width:150,flexShrink:0,padding:"12px 8px",border:"1px solid #4fc3f715",overflowY:"auto"}}><MoneyLadder currentLevel={currentLevel} gameState={feedback?"feedback":"playing"}/></div>
+      {/* Main */}
+      <div style={{flex:1,display:"flex",flexDirection:"column",gap:14}}>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <span style={{...orb,fontSize:15,color:"#f5c518",fontWeight:700,textShadow:"0 0 10px #f5c51830"}}>LEVEL {currentLevel+1}</span>
+          <span style={{fontSize:12,padding:"4px 12px",borderRadius:20,...card3d,background:tc+"15",border:"1px solid "+tc+"35",color:tc,...orb,boxShadow:"0 2px 6px rgba(0,0,0,0.3),inset 0 1px 0 "+tc+"15"}}>{TYPE_LABELS[q?.type]||q?.type}</span>
+          <span style={{...orb,fontSize:22,color:"#f5c518",fontWeight:900,marginLeft:"auto",textShadow:"0 2px 4px rgba(0,0,0,0.5),0 0 15px #f5c51830"}}>{LEVELS[currentLevel]?.amount}</span>
+        </div>
+        <div className="panel3d" style={{background:"linear-gradient(145deg,"+tc+"10,"+tc+"05,#0d133af0)",border:"2px solid "+tc+"40",padding:"22px 26px",boxShadow:!feedback?"0 8px 32px rgba(0,0,0,0.5),0 0 25px "+tc+"20,inset 0 1px 0 "+tc+"15,inset 0 -1px 0 #00000030":"0 4px 16px rgba(0,0,0,0.3),inset 0 1px 0 "+tc+"10"}}>
+          <div key={questionKey} style={{animation:"fadeIn 0.5s ease-out"}}>
+            {q?.type==="multiple_choice"?<MCQuestion question={q} onAnswer={handleAnswer} eliminated={eliminated} sfx={sfx} hideCorrect={mode==='team'&&!isStealAttempt}/>:<TypedQuestion question={q} onAnswer={handleAnswer} lifeline={activeLifeline} sfx={sfx}/>}
+          </div>
+        </div>
+        {/* Feedback */}
+        {feedback&&<div style={{animation:feedback.correct?"correctPulse 0.6s ease-out":"wrongShake 0.5s ease-out",background:feedback.correct?"linear-gradient(180deg,#1b5e2040,#1b5e2020)":"linear-gradient(180deg,#b71c1c35,#b71c1c18)",border:"2px solid "+(feedback.correct?"#4caf50":"#ef5350"),borderRadius:12,padding:18,boxShadow:"0 6px 20px rgba(0,0,0,0.4),inset 0 1px 0 "+(feedback.correct?"#4caf5020":"#ef535020")}}>
+          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}><span style={{fontSize:26}}>{feedback.correct?"\u2705":"\u274c"}</span><span style={{...orb,fontSize:18,fontWeight:700,color:feedback.correct?"#4caf50":"#ef5350"}}>{feedback.correct?(feedback.isSteal?"STOLEN!":"CORRECT!"):feedback.stealPending?"WRONG! Other team can steal...":feedback.isSteal?"STEAL FAILED!":"WRONG!"}</span>
+          {feedback.stealTeam&&<span style={{...orb,fontSize:12,color:"#8892b0"}}>{feedback.stealTeam}</span>}</div>
+          {!feedback.correct&&!feedback.stealPending&&<p style={{color:"#b0bec5",fontSize:16,marginBottom:4}}>Correct: <strong style={{color:"#4caf50"}}>{feedback.correctAnswer}</strong></p>}
+          {feedback.explanation&&!feedback.stealPending&&<p style={{color:"#8892b0",fontSize:14,fontStyle:"italic",marginTop:6}}>{feedback.explanation}</p>}
+          {mode==='practice'&&!feedback.correct&&<p style={{color:"#81c784",fontSize:14,marginTop:8,...orb}}>Practice mode: continuing to next question...</p>}
+          {waitingForNext&&<div style={{textAlign:"center",marginTop:14}}><button onClick={()=>{sfx.buttonClick();setWaitingForNext(false);advanceToNext(currentLevel);}} onMouseEnter={()=>sfx.buttonHover()} className="btn3d-gold" style={{fontSize:15,padding:"12px 40px",letterSpacing:2}}>NEXT {"\u25b6"}</button></div>}
+        </div>}
+        {/* Lifelines */}
+        {!feedback&&mode==='team'&&<div style={{display:"flex",flexDirection:"column",gap:6}}>
+          {[0,1].map(t=><div key={t} style={{display:"flex",alignItems:"center",gap:8,justifyContent:"center",opacity:t===currentTeam?1:0.45}}>
+            <span style={{...orb,fontSize:10,color:t===0?"#4fc3f7":"#ce93d8",minWidth:60,textAlign:"right"}}>{teamNames[t]}</span>
+            <Lifelines lifelines={teamLifelines[t]} onUse={t===currentTeam?handleLifeline:()=>{}} currentQuestion={q} sfx={sfx} mode={mode}/>
+          </div>)}
+        </div>}
+        {!feedback&&mode!=='team'&&<Lifelines lifelines={lifelines} onUse={handleLifeline} currentQuestion={q} sfx={sfx} mode={mode}/>}
+      </div>
+    </div>
+    {/* Modals */}
+    {showSource&&gameData?.source_text&&<SourceTextModal text={gameData.source_text} onClose={()=>setShowSource(false)}/>}
+    {showAudiencePoll&&currentQuestion&&<AudiencePollModal question={currentQuestion} onClose={()=>setShowAudiencePoll(false)}/>}
+    {showPhoneAFriend&&currentQuestion&&<PhoneAFriendModal question={currentQuestion} onClose={()=>setShowPhoneAFriend(false)}/>}
+    {/* Teacher Panel */}
+    <TeacherPanel visible={showTeacherPanel} onToggle={()=>setShowTeacherPanel(p=>!p)} onPause={pauseTimer} onResume={resumeTimer} onSkip={handleSkipQuestion} onShowHint={handleShowHint} isPaused={isPaused} currentQuestion={currentQuestion}/>
+  </div>;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<WordMillionaire/>);
+</script>
+</body>
+</html>
